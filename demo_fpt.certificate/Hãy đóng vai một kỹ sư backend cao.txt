@@ -1,0 +1,92 @@
+Hãy đóng vai một kỹ sư backend cao cấp chuyên về Node.js, Express, và MongoDB. Nhiệm vụ của bạn là tạo một API backend hoàn chỉnh cho một ứng dụng React đã có sẵn. Backend phải đáp ứng chính xác các chức năng mà frontend yêu cầu, bao gồm: xác thực người dùng, quản lý hồ sơ, và bảo mật.
+Yêu cầu công nghệ:
+Framework: Node.js và Express.js.
+Cơ sở dữ liệu: MongoDB với Mongoose ODM.
+Xác thực: Sử dụng JSON Web Tokens (JWT) để quản lý phiên đăng nhập.
+Bảo mật:
+Mã hóa mật khẩu bằng bcryptjs trước khi lưu vào cơ sở dữ liệu.
+Sử dụng biến môi trường (.env file) để lưu trữ các thông tin nhạy cảm (chuỗi kết nối DB, JWT secret).
+Sử dụng express-validator để xác thực và làm sạch dữ liệu đầu vào.
+Khác: Sử dụng cors để cho phép frontend giao tiếp với backend.
+Mô hình Dữ liệu (Mongoose Schema):
+Tạo một model User với các trường sau:
+name: (String, required)
+email: (String, required, unique)
+password: (String, required)
+certificates: (Array of Strings, default: [])
+otp: (String, optional) - Để lưu mã OTP tạm thời.
+otpExpires: (Date, optional) - Để lưu thời gian hết hạn của OTP.
+Chi tiết các API Endpoints cần tạo:
+Dựa trên logic của useAuth.ts ở frontend, hãy tạo các endpoints sau:
+1. Routes Xác thực (/api/auth)
+POST /api/auth/register
+Mục đích: Đăng ký người dùng mới.
+Request Body: { "name": "John Doe", "email": "john@example.com", "password": "password123" }
+Logic:
+Kiểm tra xem email đã tồn tại chưa. Nếu có, trả về lỗi.
+Tạo một mã OTP gồm 6 chữ số và thời gian hết hạn (ví dụ: 10 phút).
+Quan trọng: Vì không có bot Discord thật, hãy lưu người dùng tạm thời vào DB với name, email (đã mã hóa password), otp, và otpExpires.
+Phản hồi: Trả về một thông báo thành công. Để tiện cho việc phát triển, hãy trả về cả mã OTP trong phản hồi. res.status(200).json({ msg: 'OTP sent to email', otp: generatedOtp });
+POST /api/auth/verify
+Mục đích: Xác minh OTP và kích hoạt tài khoản.
+Request Body: { "email": "john@example.com", "otp": "123456" }
+Logic:
+Tìm người dùng bằng email.
+Kiểm tra xem OTP có khớp và còn hạn không.
+Nếu hợp lệ, xóa otp và otpExpires khỏi bản ghi của người dùng và coi như tài khoản đã được kích hoạt.
+Tạo một JWT token.
+Phản hồi: Trả về token và thông tin người dùng (không bao gồm mật khẩu). res.json({ token, user: { id, name, email, certificates } });
+POST /api/auth/login
+Mục đích: Đăng nhập người dùng.
+Request Body: { "email": "john@example.com", "password": "password123" }
+Logic:
+Tìm người dùng bằng email. Nếu không tìm thấy, trả về lỗi.
+Sử dụng bcrypt.compare để so sánh mật khẩu được cung cấp với mật khẩu đã mã hóa trong DB. Nếu không khớp, trả về lỗi.
+Tạo một JWT token.
+Phản hồi: Trả về token và thông tin người dùng.
+POST /api/auth/forgot-password
+Mục đích: Gửi OTP để đặt lại mật khẩu.
+Request Body: { "email": "john@example.com" }
+Logic:
+Kiểm tra xem email có tồn tại trong DB không.
+Tạo một mã OTP mới và thời gian hết hạn, sau đó cập nhật cho người dùng đó.
+Phản hồi: Trả về thông báo thành công và mã OTP (để tiện phát triển).
+2. Routes Người dùng (/api/users) - Tất cả các route này cần được bảo vệ và yêu cầu JWT Token
+PUT /api/users/profile
+Mục đích: Cập nhật tên hiển thị của người dùng.
+Bảo vệ: Yêu cầu token xác thực. Middleware sẽ lấy userId từ token.
+Request Body: { "name": "Johnny Doe" }
+Logic:
+Tìm người dùng bằng userId từ token.
+Cập nhật tên mới.
+Phản hồi: Trả về thông tin người dùng đã được cập nhật.
+PUT /api/users/password
+Mục đích: Thay đổi mật khẩu của người dùng.
+Bảo vệ: Yêu cầu token xác thực.
+Request Body: { "currentPassword": "password123", "newPassword": "newpassword456" }
+Logic:
+Tìm người dùng bằng userId từ token.
+Kiểm tra currentPassword có đúng không.
+Nếu đúng, mã hóa newPassword và cập nhật vào DB.
+Phản hồi: Trả về thông báo thành công.
+Yêu cầu đầu ra:
+Hãy cung cấp toàn bộ mã nguồn cho backend, được tổ chức theo cấu trúc thư mục tôi đã chỉ định. Với mỗi tệp, hãy ghi rõ tên đường dẫn của nó (ví dụ: // File: backend/controllers/authController.js).
+KẾT THÚC PROMPT
+Phần 3: Hướng dẫn sau khi nhận được code từ Claude
+Tạo tệp: Dựa trên cấu trúc thư mục ở Phần 1, tạo các tệp và thư mục tương ứng.
+Sao chép mã nguồn: Claude sẽ trả về mã nguồn cho từng tệp. Hãy sao chép và dán nội dung vào đúng tệp bạn đã tạo.
+Tạo file .env: Trong thư mục backend, tạo một tệp mới tên là .env và thêm vào nội dung sau (thay đổi giá trị nếu cần):
+code
+Code
+MONGO_URI=mongodb://localhost:27017/certificateApp
+JWT_SECRET=your_jwt_secret_key_very_strong
+PORT=5000
+Cài đặt các packages: Mở terminal trong thư mục backend và chạy lệnh sau để cài đặt tất cả các thư viện cần thiết mà Claude đã sử dụng trong package.json:
+code
+Bash
+npm install
+Chạy Backend Server: Vẫn trong terminal tại thư mục backend, chạy lệnh:
+code
+Bash
+node server.js
+Nếu mọi thứ thành công, bạn sẽ thấy một thông báo như "Server is running on port 5000".

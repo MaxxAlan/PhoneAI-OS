@@ -1,0 +1,6 @@
+
+{
+  "name": "React Certificate Portal with Auth",
+  "description": "A comprehensive user portal built with React and Tailwind CSS. Features a full authentication system including registration, login, OTP verification via a mock Discord bot, and user profile management for changing name and password. Users can view their certificates after logging in.",
+  "requestFramePermissions": []
+}
