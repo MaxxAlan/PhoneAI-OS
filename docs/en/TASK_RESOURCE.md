@@ -1,0 +1,9 @@
+# Task policy, IPC and resource leases
+
+Status: source implemented, acceptance pending. Single-core QEMU EL1. The policy library is freestanding Rust, with bounded arrays and no heap. Weighted round robin supports weights 1–8 and rotates among eligible tasks until credits are exhausted; ready tasks replenish each round. Lifecycle policy supports create, ready/running, block, wake and exit; the current live dispatcher uses only create, running and ready transitions. Blocking/wakeup/exit are exercised in policy tests, not yet real task context transitions.
+
+Guest acceptance runs three distinct stacks with weights 3:2:1, a sender, receiver and background loop. The physical timer drives 120 completed task slices (121 IRQs/dispatches including initial and final transitions). Each task has register sentinels and progress checks. Nonblocking IPC uses a dedicated EL1 BRK trap with exact instruction address and kernel-derived sender, fixed-size FIFO, sequence checking, full/empty handling and accounting. This is trusted kernel IPC, not a userspace syscall or isolation boundary. Busy polling is a test workload, not a power policy.
+
+Resource ledger v0 assigns physical pages to owners with fixed quotas, unique generation-tagged handles, wrong-owner and stale-handle rejection, cancellation cleanup and allocator reconciliation. Guest tests invoke the real allocator with synthetic owners; the ledger is not yet connected to live task allocation or exit. No shared-page reference counting, pressure controller, DMA or concurrent ownership. Capability report reflects the configured QEMU BSP only; GPU and NPU explicitly unsupported. Not full HAL discovery.
+
+Next: actual blocked-task wakeup, task exit and stack lifetime, guard pages, isolated EL0 address spaces, syscall ABI, per-task allocator integration, real capability discovery, FP/SIMD context, SMP, and hardware testing. No claims about physical phone performance.

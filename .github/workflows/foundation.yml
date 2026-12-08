@@ -39,13 +39,18 @@ jobs:
             grep -q '^DTB_VALIDATED' build/boot-$ram.log
             grep -q "^RAM_BYTES=$((ram * 1024 * 1024))" build/boot-$ram.log
             grep -q '^ALLOCATOR_OK' build/boot-$ram.log
-            for marker in MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK GIC_TIMER_OK SCHEDULER_OK; do
+            for marker in MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK GIC_TIMER_OK SCHEDULER_OK QOS_WEIGHTED_OK IPC_FIFO_OK TASK_LIFECYCLE_POLICY_OK URM_LEASE_QUOTA_OK URM_CANCEL_CLEANUP_OK HAL_CAPS_OK; do
               grep -q "^$marker" build/boot-$ram.log
             done
-            grep -q '^IRQ_TICKS=120' build/boot-$ram.log
-            grep -q '^TASK_SWITCHES=120' build/boot-$ram.log
+            grep -q '^IRQ_TICKS=121' build/boot-$ram.log
+            grep -q '^TASK_SWITCHES=121' build/boot-$ram.log
             grep -Eq '^TASK0_PROGRESS=[1-9][0-9]*' build/boot-$ram.log
             grep -Eq '^TASK1_PROGRESS=[1-9][0-9]*' build/boot-$ram.log
+            grep -Eq '^TASK2_PROGRESS=[1-9][0-9]*' build/boot-$ram.log
+            grep -q '^TASK0_SLICES=60' build/boot-$ram.log
+            grep -q '^TASK1_SLICES=40' build/boot-$ram.log
+            grep -q '^TASK2_SLICES=20' build/boot-$ram.log
+            grep -Eq '^IPC_RECEIVED=[1-9][0-9]*' build/boot-$ram.log
             if grep -q 'BOOT_FAIL\|PANIC' build/boot-$ram.log; then exit 1; fi
           done
       - uses: actions/upload-artifact@v4

@@ -7,6 +7,7 @@ mod arch;
 mod board;
 mod vm;
 mod scheduler;
+mod acceptance;
 global_asm!(include_str!("../arch/aarch64/entry.S"));
 use board::{UART,DTB};
 #[no_mangle] static mut exception_count:u64=0;
@@ -38,6 +39,8 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
     if esr>>26==0x3c&&esr&0xffff==0x42{
         unsafe{let n=ptr::read_volatile(ptr::addr_of!(exception_count));ptr::write_volatile(ptr::addr_of_mut!(exception_count),n+1);}
         f.elr+=4;
+    }else if esr>>26==0x3c&&esr&0xffff==0x43&&scheduler::ipc(f){
+        // IPC trap validated and advanced by scheduler.
     }else if !vm::handle_fault(f,esr,far){
         exception_fatal(esr,far,f.elr,f.spsr);
     }
@@ -91,6 +94,7 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
     print("ALLOCATOR_OK\n");
     vm::enable(ram,image);
     vm::exercise(pool);
+    acceptance::run(pool);
     scheduler::run();
     print("PHONEAI_BOOT_OK\n");exit(0)
 }

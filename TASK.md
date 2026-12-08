@@ -65,3 +65,12 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Implement GICv2 board adapter, physical generic timer and two-task preemptive context switching.
 - [x] Verify this revision on both QEMU RAM profiles (25a3b7c, Actions run 47993377008: 120 IRQs/switches per profile, MMU and VM fault probes, 5 Rust and 7 language host tests).
 - [ ] Expand to per-address-space map ownership, stack guards, task lifecycle, IRQ routing, SMP and FP/SIMD context before production use.
+
+## Task policy and resource ownership sprint
+
+- [x] Implement bounded weighted scheduler policy, task lifecycle transitions and FIFO mailbox.
+- [x] Connect weighted scheduling and nonblocking IPC to three actual preempted EL1 workloads.
+- [x] Implement physical-page lease ownership, quota, stale-handle rejection and cancellation cleanup; test with guest allocator.
+- [ ] Validate new revision on QEMU at both RAM profiles.
+- [ ] Implement actual blocking/wakeup/exit dispatch, dynamic task stacks, guard pages, EL0 address spaces and syscall permissions.
+- [ ] Generalize HAL capability probing and resource accounting; shared leases, pressure and accelerator support remain open.

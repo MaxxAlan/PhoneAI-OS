@@ -45,3 +45,5 @@ The new kernel is not presumed to pass based on the previous revision. Full F03�
 No production-ready kernel or physical device claim is made.
 
 New implementation: [kernel execution](KERNEL_EXECUTION.md). [Actions run 47993377008](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47993377008) on 25a3b7c passed both RAM profiles and all scoped markers. MMU and controlled VM faults passed. F06/F07 are accepted for this two-task QEMU proof only. Broader F03–F05, F08–F10 and production gates remain open.
+
+Task/resource extension under validation: [task policy and resource leases](TASK_RESOURCE.md). F08/F09 remain partial until general capability discovery and actual task-owned resource lifecycle are verified.

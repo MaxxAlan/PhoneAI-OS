@@ -137,11 +137,15 @@ probe_write_fault:
     str x1, [x0]
     ret
 
-/* Both independent tasks execute this loop on distinct stacks.
-   x19 points to a task-local counter, x20-x22 are checked at each IRQ. */
+/* Three tasks: sender, receiver, background. Trap is nonblocking. */
 .global task_entry
 task_entry:
     ldr x0, [x19]
     add x0, x0, #1
     str x0, [x19]
+    cmp x23, #2
+    b.eq task_entry
+.global task_ipc_trap
+task_ipc_trap:
+    brk #0x43
     b task_entry

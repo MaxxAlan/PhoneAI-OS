@@ -2,3 +2,5 @@
 #![no_std]
 pub mod memory;
 pub mod dtb;
+pub mod task;
+pub mod resource;
