@@ -21,7 +21,8 @@ static mut SEEN:[u64;2]=[0;2];
 static mut DONE:bool=false;
 extern "C"{static task_entry:u8;}
 fn stack_bounds(id:usize)->(usize,usize){
-    let base=if id==0{ptr::addr_of!(STACK0.0) as usize}else{ptr::addr_of!(STACK1.0) as usize};
+    // Raw address only: each stack is exclusively owned by its task on this CPU.
+    let base=if id==0{ptr::addr_of!(STACK0) as usize}else{ptr::addr_of!(STACK1) as usize};
     (base,base+STACK_BYTES)
 }
 fn progress_ptr(id:usize)->*mut u64{
