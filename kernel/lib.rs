@@ -5,3 +5,4 @@ pub mod dtb;
 pub mod task;
 pub mod resource;
 pub mod tensor;
+pub mod gguf;

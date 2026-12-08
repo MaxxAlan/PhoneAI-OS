@@ -13,7 +13,7 @@ jobs:
       - name: Install host toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-arm binutils
+          sudo apt-get install -y qemu-system-arm binutils clang
           rustup show
           rustc --version
           qemu-system-aarch64 --version
@@ -38,7 +38,7 @@ jobs:
             grep -q '^DTB_VALIDATED' build/boot-$ram.log
             grep -q "^RAM_BYTES=$((ram * 1024 * 1024))" build/boot-$ram.log
             grep -q '^ALLOCATOR_OK' build/boot-$ram.log
-            for marker in MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK FPSIMD_EL1_ENABLED FPSIMD_CONTEXT_OK TENSOR_NEON_PARITY_OK TENSOR_PARITY_CASES=2048 GIC_TIMER_OK SCHEDULER_OK QOS_WEIGHTED_OK IPC_FIFO_OK TASK_LIFECYCLE_POLICY_OK URM_LEASE_QUOTA_OK URM_CANCEL_CLEANUP_OK HAL_CAPS_OK; do
+            for marker in MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK FPSIMD_EL1_ENABLED FPSIMD_CONTEXT_OK TENSOR_NEON_PARITY_OK TENSOR_PARITY_CASES=2048 GGUF_INDEX_OK GGUF_DEQUANT_OK GIC_TIMER_OK SCHEDULER_OK QOS_WEIGHTED_OK IPC_FIFO_OK TASK_LIFECYCLE_POLICY_OK URM_LEASE_QUOTA_OK URM_CANCEL_CLEANUP_OK HAL_CAPS_OK; do
               grep -q "^$marker" build/boot-$ram.log
             done
             grep -q '^IRQ_TICKS=121' build/boot-$ram.log

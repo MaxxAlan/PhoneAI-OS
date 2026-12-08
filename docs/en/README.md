@@ -57,3 +57,5 @@ English is the canonical engineering language. All documents describe planned fu
 - [Virtual development lab](VIRTUAL_LAB.md)
 
 - [Native tensor primitives](TENSOR_PRIMITIVES.md)
+
+- [Restricted GGUF indexing and dequantization](GGUF_LOADER.md)

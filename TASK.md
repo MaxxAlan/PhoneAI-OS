@@ -103,3 +103,10 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Compile tensor assembly and execute its instruction subset in the restricted-host lab: 10,037 INT8 and 4,096 packed-Q4 fixture comparisons; two negative mutations rejected.
 - [ ] Compile Rust scalar/wrapper integration and run 2,048 actual scalar/NEON parity checks in each QEMU guest profile.
 - [ ] Implement scale application, quantized model loader, tensor matrix operators and numerical/performance validation. No real model execution yet.
+
+## Restricted GGUF and scaled dequantization (feature branch)
+
+- [x] Implement bounded little-endian GGUF v3 tensor index and exact Q4_0/Q8_0 FP16-scale dequantization in a small freestanding C module; compile native x86_64 and ARM64.
+- [x] Run native C tests: 2 valid fixtures, 16 negative cases, 488 truncations, 10,000 input mutations with bounds invariants, 4,063,232 bit-exact binary32 comparisons, 3 decoder negatives.
+- [ ] Verify Rust FFI, archive link and guest acceptance on 256/512 MiB when the pinned Rust/QEMU toolchain is available.
+- [ ] Add streaming/storage, architecture and tokenizer metadata validation, signed model admission, Q4_K/Q8 variants, matrix operators and inference graph. Do not load production models before those gates.

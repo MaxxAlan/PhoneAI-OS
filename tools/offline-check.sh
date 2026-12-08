@@ -22,6 +22,7 @@ else report BLOCKED language; blocked=1; fi
 if command -v clang >/dev/null && command -v readelf >/dev/null; then
     run assembly bash -c 'clang --target=aarch64-none-elf -march=armv8-a -c arch/aarch64/entry.S -o build/offline/entry.o && readelf -h -SW build/offline/entry.o > build/offline/entry-elf.txt && grep -q AArch64 build/offline/entry-elf.txt && grep -Eq "\.text\.vectors +PROGBITS.* 2048$" build/offline/entry-elf.txt'
     run tensor_model bash tools/tensor-lab.sh
+    run gguf_native bash tools/gguf-lab.sh
 else report SKIPPED assembly_optional; fi
 if [[ "$mode" == --host-only ]]; then
     report NOT_RUN rust_and_guest
@@ -50,7 +51,7 @@ if (( rust_ok && failed == 0 && blocked == 0 )) && command -v qemu-system-aarch6
             tr -d '\r' < "$out/$name.log" > "$out/$name.normalized.log"
             log="$out/$name.normalized.log"
             ok=1
-            for marker in PHONEAI_BOOT_OK ENTRY_EL=1 EXCEPTION_RECOVERY_OK DTB_VALIDATED ALLOCATOR_OK MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK FPSIMD_EL1_ENABLED FPSIMD_CONTEXT_OK TENSOR_NEON_PARITY_OK TENSOR_PARITY_CASES=2048 GIC_TIMER_OK SCHEDULER_OK QOS_WEIGHTED_OK IPC_FIFO_OK TASK_LIFECYCLE_POLICY_OK URM_LEASE_QUOTA_OK URM_CANCEL_CLEANUP_OK HAL_CAPS_OK IRQ_TICKS=121 TASK_SWITCHES=121 TASK0_SLICES=60 TASK1_SLICES=40 TASK2_SLICES=20 "RAM_BYTES=$((ram*1024*1024))"; do
+            for marker in PHONEAI_BOOT_OK ENTRY_EL=1 EXCEPTION_RECOVERY_OK DTB_VALIDATED ALLOCATOR_OK MMU_ENABLED VM_ALIAS_OK VM_PERMISSION_FAULT_OK VM_UNMAPPED_FAULT_OK FPSIMD_EL1_ENABLED FPSIMD_CONTEXT_OK TENSOR_NEON_PARITY_OK TENSOR_PARITY_CASES=2048 GGUF_INDEX_OK GGUF_DEQUANT_OK GIC_TIMER_OK SCHEDULER_OK QOS_WEIGHTED_OK IPC_FIFO_OK TASK_LIFECYCLE_POLICY_OK URM_LEASE_QUOTA_OK URM_CANCEL_CLEANUP_OK HAL_CAPS_OK IRQ_TICKS=121 TASK_SWITCHES=121 TASK0_SLICES=60 TASK1_SLICES=40 TASK2_SLICES=20 "RAM_BYTES=$((ram*1024*1024))"; do
                 grep -Fxq "$marker" "$log" || ok=0
             done
             for task in 0 1 2; do grep -Eq "^TASK${task}_PROGRESS=[1-9][0-9]*$" "$log" || ok=0; done

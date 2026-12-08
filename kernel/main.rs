@@ -9,6 +9,7 @@ mod vm;
 mod scheduler;
 mod acceptance;
 mod tensor_acceptance;
+mod gguf_acceptance;
 global_asm!(include_str!("../arch/aarch64/entry.S"));
 use board::{UART,DTB};
 #[no_mangle] static mut exception_count:u64=0;
@@ -99,6 +100,7 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
     vm::exercise(pool);
     acceptance::run(pool);
     tensor_acceptance::run();
+    gguf_acceptance::run();
     scheduler::run();
     print("PHONEAI_BOOT_OK\n");exit(0)
 }

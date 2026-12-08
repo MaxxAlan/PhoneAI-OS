@@ -1,0 +1,13 @@
+# GGUF index and exact block decoding
+
+Feature branch; local native C execution and ARM64 object compilation verified, Rust linking and full guest tests pending. A narrowly scoped C module is used because the current cloud host has Clang but no Rust toolchain. Rust remains the kernel language. A Cargo build script archives the same C module for host tests and the pinned bare-metal target; Clang and binutils are now required in the development host. No new third-party code or model weights imported.
+
+Scope: little-endian GGUF v3 with F32, F16, Q4_0 and Q8_0 tensors. Quantized blocks are 32 elements: Q4_0 occupies 18 bytes, Q8_0 occupies 34 bytes, including a binary16 scale. The decoder computes exact binary32 bit patterns using integer operations, rejects nonfinite scales, and does not enable floating-point hardware. Unsupported formats including Q4_K and mixed Q4_K_M model tensors fail closed. The index uses caller-owned descriptor storage and references bytes in the input slice, without copying weights. The caller must already provide the mapped complete file; this is not a filesystem or streaming loader.
+
+Validation: checked counts, dimension products, row geometry, alignment, payload bounds/extent budget, duplicate names/metadata keys and tensor overlap. Restrictions: up to 256 metadata entries, 4096 tensors, 1,048,576 elements per metadata array, 64 MiB header, printable ASCII key/name subset, no nested metadata arrays, alignment power of two 8–4096. Metadata strings are skipped as bytes, not validated or interpreted as tokenizer data. Payload budget does not include input mapping, index, KV cache or activation memory. No authentication, architecture graph validation, weight scanning, sandbox boundary or production model admission. Quadratic bounded name/overlap checks need review for latency and hostile inputs.
+
+## Evidence
+
+Run `bash tools/gguf-lab.sh`. The actual C code ran as a native x86_64 shared library on the cloud, independently compared to Python struct-based IEEE float calculations. Valid fixtures 2; explicit malformed/budget/capacity tests 16; truncations 488; randomized file mutations 10,000 with structural invariants; 4,063,232 exact binary32 bit comparisons across every finite binary16 scale and fixed Q4/Q8 patterns; decoder negatives 3. This is not exhaustive over all weight patterns or all malformed files. AArch64 freestanding object compiled with no undefined symbols; object SHA256 582597d1854ebdd486ce93261abff1521f5fc0316e73ca81d9c5acbdd382b6c3. ARM execution, Rust FFI, and guest markers remain unverified. Main unchanged; no CI requested.
+
+Sources: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md and https://github.com/ggml-org/llama.cpp/wiki/Tensor-Encoding-Schemes .
