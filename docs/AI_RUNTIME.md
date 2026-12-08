@@ -44,3 +44,7 @@ Boot fixture parity first, then approved Core parity, then one verified speciali
 ## Model-independent development interface
 
 Proposed versioned operations: model_probe(manifest), model_load(handle,budget), session_open(model,limits), infer_submit(session,request), infer_poll(job), infer_cancel(job), session_close(session), model_unload(handle). Every call returns a typed status, not a string pretending to succeed. A deterministic fixture backend implements the same interface and emits explicit fixture markers; no production accuracy claims may derive from it. Native CPU/GPU/NPU backends register supported operations, types, memory alignment, cancellation and synchronization constraints. A release cannot register arbitrary executable code through its manifest.
+
+## Background sessions
+
+Request context may originate from an authorized scheduled goal; include user scope, policy/lease version, deadline and remaining budget. Run bounded resumable chunks; release resources while paused. Do not assume the model can resume from text alone: durable task state is external to inference and mutable model state is checkpointed or recomputed as appropriate. Foreground and emergency work preempt background inference. No model output can create a capability or alter the scheduler's hardware limits.

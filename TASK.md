@@ -22,3 +22,15 @@ All tasks open. Hardware-first, then resource subsystem, then product.
 Do not mark complete without artifacts and test logs. No claimed universal binary or GPU/NPU compatibility.
 
 Parallel development: H/K/R/G/N work does not wait on model training. Use explicit fixture backend until real compatible weights exist. See [implementation strategy](docs/IMPLEMENTATION_STRATEGY.md).
+
+## Personal AI product track (parallel with OS foundation)
+
+- [ ] P0 Define profile/goal/interest/skill/project schemas, source provenance and encrypted per-user memory lifecycle.
+- [ ] P1 Implement capability grants, revocation, impact classes, effect journal, restart reconciliation and emergency pause.
+- [ ] P2 Implement event-driven proactive scheduler with simulated idle/charging/thermal, deadlines, work budget and checkpoint/resume.
+- [ ] P3 Implement reviewable artifact staging, morning report, goal/task UI and rollback.
+- [ ] P4 Define adaptive learning and creative/project workflow fixtures with verified outputs and tests.
+- [ ] P5 Integrate approved production model only when available; test real planning, tool use, uncertainty, autonomy and foreground/overnight workloads on device.
+- [ ] P6 Measure user-defined outcomes, learning transfer, project milestones, standby drain, energy/work and sustained performance; iterate without engagement optimization.
+
+P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI remains the research vision, not a completed milestone.

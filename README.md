@@ -6,16 +6,31 @@ PhoneAI-OS là hệ điều hành độc lập, với inference AI native trong 
 
 **Trạng thái: Pre-alpha — đặc tả thiết kế.** Chưa có kernel, GUI, driver, trọng số sản phẩm hoặc thiết bị được nghiệm thu. Phát triển OS không phải chờ huấn luyện LLM hoàn thành.
 
+## Tầm nhìn sản phẩm
+
+Mỗi người có một AI cá nhân thường trực, hiểu mục tiêu, sở thích, khó khăn và công việc của chính họ; giúp họ học, sáng tạo, làm việc và tiến bộ. Điện thoại không chỉ đợi thao tác: khi được người dùng cho phép, AI ghi nhận điều cần làm, chủ động nghiên cứu, lập kế hoạch, xây dựng và kiểm chứng sản phẩm trong thời gian rảnh hoặc qua đêm. Khi người dùng trở lại, họ nhận được kết quả thực tế, bài tập, lộ trình và các bước tiếp theo, cùng bằng chứng và những phần chưa hoàn thành.
+
+Mục tiêu dài hạn là trí tuệ tổng quát cá nhân (personal AGI). Đây là tầm nhìn nghiên cứu, không phải năng lực đã đạt hay cam kết hoàn thành mọi việc trong một đêm. PhoneAI-OS tìm cách giảm rào cản tiếp cận tri thức và công cụ, hỗ trợ tối đa quyền tự chủ và năng lực của người dùng. AI phải tăng năng lực của con người, không thay thế quyền quyết định, ép phụ thuộc hay giả vờ biết mọi thứ. Tận dụng phần cứng đến giới hạn vận hành an toàn, có kiểm chứng; không đánh đổi độ bền, bảo mật, giấc ngủ hay sự riêng tư.
+
+- [Product vision and principles](docs/PRODUCT_VISION.md)
+- [Personal intelligence and goal memory](docs/PERSONAL_INTELLIGENCE.md)
+- [Proactive and overnight execution](docs/PROACTIVE_EXECUTION.md)
+- [Learning and creative development](docs/HUMAN_DEVELOPMENT.md)
+
 ## Architecture
 
 ```mermaid
 flowchart TD
   UI["Native graphical shell"] --> I["AI interaction and task service"]
-  I --> A["Kernel AI runtime / Core"]
+  I --> L["Personal intelligence / goal memory"]
+  L --> S["Proactive scheduler / durable tasks"]
+  S --> A["Kernel AI runtime / Core"]
+  I --> A
   A --> E["Reasoning / on-demand specialists"]
   I --> P["Capability broker / OS services"]
   UI --> G["Compositor / texture compression"]
-  A --> R["Unified Resource Manager"]
+  S --> R["Unified Resource Manager"]
+  A --> R
   E --> R
   G --> R
   P --> R

@@ -20,3 +20,15 @@ No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest rem
 All gates NOT RUN. QEMU is not proof of physical mobile performance. Record logs, hashes, commands, configurations and pass/fail/blocked. Define resource/performance thresholds per board before evaluation.
 
 Model-independent gates K0/R0/G0/N0 may proceed with no production checkpoint. K1 may use a clearly labeled inference fixture. M0–M2 require compatible real model artifacts for production acceptance; simulated results never satisfy these gates.
+
+## Personal intelligence and autonomy gates (planned)
+
+| Gate | Evidence |
+|---|---|
+| P0 | Goal/profile schema, provenance, correction/deletion, cross-profile isolation |
+| P1 | Standing permissions, revocation during execution, effect journal and restart |
+| P2 | Overnight scheduler simulation, energy budget, foreground preemption and morning artifact report |
+| P3 | Real model on device: verified learning pack, incremental project patch, creative plan and partial failure |
+| P4 | Independent user studies: learning retention/transfer, project milestones, usefulness, accessibility and sustained hardware performance |
+
+P0–P2 use deterministic fixtures before production weights; P3–P4 require real artifacts and hardware. No gate certifies AGI or guarantees human outcomes. See [PRODUCT_VISION](PRODUCT_VISION.md).

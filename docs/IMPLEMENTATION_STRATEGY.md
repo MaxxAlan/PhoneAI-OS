@@ -24,3 +24,7 @@ Status: design only. Use established architectural patterns to reduce rework rat
 | Production AI | Trained, independently accepted model release | Separate training schedule; blocks only production AI gates |
 
 Freeze versioned boundaries early; each workstream supplies unit, negative and integration tests. Stage milestones: spec freeze → generic ARM64 boot → concurrent UI/resource stress → fixture task end-to-end → real model parity when available → real board and smartphone acceptance. No claims of hardware or model support without evidence. No OS build or tests have been performed in this documentation phase.
+
+## Product-first parallel work
+
+Add model-independent goal/memory store, permission policy, durable background scheduler and morning results UI to the initial foundation. Build simulated clock, idle/charging/thermal inputs and deterministic task adapter; replay overnight cases and verify artifact receipts. Add learning/creative workflow contracts next. Real planning/semantic ability waits on compatible validated weights, not the OS foundation. Hardware research and URM remain foundational; autonomy is limited by actual resources and authorized tools.

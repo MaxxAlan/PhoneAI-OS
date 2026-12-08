@@ -13,3 +13,7 @@ Memory: working context, episodic events, verified semantic facts, procedures, a
 ## Implementation without trained models
 
 Build task persistence, schema validation, capability checks and UI events against deterministic model fixtures. Test direct answer, clarification, one/multiple specialist steps, malformed output, authorization refusal, timeout, cancellation, partial completion and reboot. The fixture proves the state machine, not neural intelligence.
+
+## Proactive task entry
+
+Accept goal events and explicit background policies in addition to foreground requests. Add proposed/admitted/paused/staged states, permission version, expiry, resource lease, impact class and idempotency key. Morning handoff exposes actual artifacts, tests, changes and blockers; no silent overwrite. User can stop or revoke access from shell independently of model. See [PROACTIVE_EXECUTION](PROACTIVE_EXECUTION.md).

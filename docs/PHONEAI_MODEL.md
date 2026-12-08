@@ -11,3 +11,7 @@ Data: complete typed task trajectories, verified outcomes, VI/EN, direct answer,
 Core and relevant expert must pass independent evaluations on identical held-out cases (Core without delegation and expert alone). Integrated OS scenarios are a separate engineering gate, not a substitute for model quality. Native context, retrieval corpus and persistent memory are separate; context window is set by measured memory and tested architecture, not an aspirational number.
 
 Current status: architecture only. No approved production weights, native runtime or device benchmarks have been verified. OS development proceeds with fixtures. See [AI_RUNTIME](AI_RUNTIME.md).
+
+## Personal intelligence capabilities
+
+Training/evaluation targets include understanding explicit vs inferred intent, extracting goal/prerequisite graphs, long-horizon planning and recovery, asking only necessary questions, educational scaffolding, creative iteration, honest reporting of blocked or partial work and personalized context use. Do not train on private user history by default. Evaluate actual task outcomes, transfer and grounded self-correction, not claims of AGI or a model's self-reported confidence.
