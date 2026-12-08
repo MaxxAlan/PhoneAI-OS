@@ -41,3 +41,5 @@ The new kernel is not presumed to pass based on the previous revision. Full F03â
 | F10 | PARTIAL â€” current CI green, full Foundation gate set not implemented |
 
 No production-ready kernel or physical device claim is made.
+
+New implementation under validation: [kernel execution](KERNEL_EXECUTION.md). F06/F07 require real interrupt and context-switch logs; no PASS until this revision's run is inspected.

@@ -47,3 +47,7 @@ English is the canonical engineering language. All documents describe planned fu
 
 - [Universal language and adaptive localization](LANGUAGE.md)
 - [Starter language packs](../../language/README.md)
+
+## Kernel execution
+
+- [MMU, timer and preemptive scheduler](KERNEL_EXECUTION.md)

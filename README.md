@@ -65,7 +65,7 @@ The runtime is designed for extensible language packs and user-controlled adapti
 
 ## Build the first prototype
 
-On a development host with Rustup (pinned Rust 1.85.1), GNU Make, Python and QEMU ARM64: `make`, `make test`, `make boot`. The prototype targets QEMU virt, single core, EL1, with the MMU off; it does not support physical phones. CI records build and serial evidence.
+On a development host with Rustup (pinned Rust 1.85.1), GNU Make, Python and QEMU ARM64: `make`, `make test`, `make boot`. The prototype targets QEMU virt, single core, EL1, with initial EL1 MMU and preemptive task switching under validation; it does not support physical phones. CI records build and serial evidence.
 
 ## Contribute
 

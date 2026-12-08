@@ -3,9 +3,12 @@
 #![no_main]
 use core::{arch::{asm,global_asm},panic::PanicInfo,ptr,slice};
 use phoneai_kernel::{dtb,memory::{PagePool,Range,Error,PAGE}};
+mod arch;
+mod board;
+mod vm;
+mod scheduler;
 global_asm!(include_str!("../arch/aarch64/entry.S"));
-const UART: usize=0x09000000;
-const DTB: usize=0x40000000;
+use board::{UART,DTB};
 #[no_mangle] static mut exception_count:u64=0;
 static mut POOL:PagePool<2048>=PagePool::new();
 extern "C" {static vectors:u8;static __image_start:u8;static __image_end:u8;}
@@ -29,6 +32,16 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
 #[no_mangle]extern "C" fn exception_fatal(esr:u64,far:u64,elr:u64,spsr:u64)->!{
     field("ESR=",esr);field("FAR=",far);field("ELR=",elr);field("SPSR=",spsr);
     fail("unexpected exception")
+}
+#[no_mangle]extern "C" fn sync_dispatch(frame:*mut arch::Frame,esr:u64,far:u64)->*mut arch::Frame{
+    let f=unsafe{&mut *frame};
+    if esr>>26==0x3c&&esr&0xffff==0x42{
+        unsafe{let n=ptr::read_volatile(ptr::addr_of!(exception_count));ptr::write_volatile(ptr::addr_of_mut!(exception_count),n+1);}
+        f.elr+=4;
+    }else if !vm::handle_fault(f,esr,far){
+        exception_fatal(esr,far,f.elr,f.spsr);
+    }
+    frame
 }
 #[no_mangle]extern "C" fn kernel_main()->!{
     write_reg(12,0);write_reg(17,0x7ff);write_reg(9,13);write_reg(10,1);write_reg(11,0x70);write_reg(12,0x301);
@@ -75,5 +88,9 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
         ||small.allocate()!=Ok(PAGE)||small.allocate()!=Err(Error::Exhausted)
         ||small.free(0)!=Err(Error::Reserved){fail("exhaustion");}
     field("FREE_PAGES=",initial.0 as u64);field("RESERVED_PAGES=",initial.1 as u64);
-    print("ALLOCATOR_OK\nPHONEAI_BOOT_OK\n");exit(0)
+    print("ALLOCATOR_OK\n");
+    vm::enable(ram,image);
+    vm::exercise(pool);
+    scheduler::run();
+    print("PHONEAI_BOOT_OK\n");exit(0)
 }

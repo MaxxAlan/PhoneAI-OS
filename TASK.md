@@ -57,3 +57,11 @@ See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOO
 - [ ] Evaluate real AI/ASR/TTS/translation per locale; expand reviewed coverage without a fixed language cap.
 
 First C/assembly boot smoke passed. Rust revision independently passed its own scoped acceptance run. Next: MMU, timer/IRQ and task switching.
+
+## Virtual memory and preemptive scheduling sprint
+
+- [x] Implement QEMU-only EL1 stage-1 MMU, code/data permissions and dynamic alias mapping.
+- [x] Implement controlled permission and translation fault probes with exact ESR/FAR/ELR checks.
+- [x] Implement GICv2 board adapter, physical generic timer and two-task preemptive context switching.
+- [ ] Verify this revision on both QEMU RAM profiles, record F06/F07 evidence.
+- [ ] Expand to per-address-space map ownership, stack guards, task lifecycle, IRQ routing, SMP and FP/SIMD context before production use.

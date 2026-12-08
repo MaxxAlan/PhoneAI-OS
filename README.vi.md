@@ -78,3 +78,5 @@ Nếu chưa thể hoàn thành hôm nay, hy vọng những người đến sau c
 Nội dung nguyên gốc thuộc quyền sở hữu dự án được hiến tặng cho phạm vi công cộng theo [CC0 1.0 Universal](LICENSE), trong phạm vi pháp luật cho phép. Mọi người có thể sử dụng, sao chép, sửa đổi và phân phối, kể cả thương mại, không bắt buộc ghi công. Thành phần bên thứ ba vẫn theo giấy phép gốc. CC0 không cấp quyền sáng chế hay nhãn hiệu. Dự án được cung cấp nguyên trạng, không bảo hành.
 
 **Dành cho mọi người. Dành cho tương lai.**
+
+Bản tiếp theo bổ sung MMU EL1, ánh xạ trang, ngắt GICv2, bộ định thời ARM và chuyển ngữ cảnh hai tác vụ; đang chờ kết quả kiểm thử.
