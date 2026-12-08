@@ -10,7 +10,10 @@ import subprocess
 from pathlib import Path
 
 MASK = (1 << 64) - 1
-FRAME = 272
+FRAME = 800
+FPCR = 0xd53b4400
+FPSR = 0xd53b4420
+OFFSETS = [8*i for i in range(33)] + [272 + 8*i for i in range(66)]
 
 
 def sign(v, bits):
@@ -46,8 +49,9 @@ class CPU:
     def __init__(self, code, calls):
         self.code, self.calls = code, calls
         self.r = [0] * 31
+        self.q = [0] * 32
         self.sp = self.pc = 0
-        self.sys = {0xd5384020: 0, 0xd5384000: 0, 0xd5385200: 0, 0xd5386000: 0}
+        self.sys = {0xd5384020: 0, 0xd5384000: 0, 0xd5385200: 0, 0xd5386000: 0, FPCR: 0, FPSR: 0}
         self.mem = {}
         self.stacks = []
 
@@ -68,11 +72,11 @@ class CPU:
         self.mem[addr] = value & MASK
 
     def frame(self, addr):
-        return [self.access(addr + 8 * i) for i in range(33)]
+        return [self.access(addr + offset) for offset in OFFSETS]
 
     def seed(self, top, values):
-        for i, v in enumerate(values):
-            self.access(top - FRAME + 8 * i, v)
+        for offset, v in zip(OFFSETS, values):
+            self.access(top - FRAME + offset, v)
         return top - FRAME
 
     def run(self, vector, dispatch):
@@ -104,6 +108,14 @@ class CPU:
                     self.access(addr, self.r[rd]); self.access(addr + 8, self.r[rt2])
                 else:
                     self.r[rd] = self.access(addr); self.r[rt2] = self.access(addr + 8)
+            elif op in (0xad000000, 0xad400000):
+                addr = self.get(rn) + 16 * sign((w >> 15) & 127, 7)
+                for reg, off in ((rd, 0), ((w >> 10) & 31, 16)):
+                    if op == 0xad000000:
+                        self.access(addr + off, self.q[reg] & MASK)
+                        self.access(addr + off + 8, self.q[reg] >> 64)
+                    else:
+                        self.q[reg] = self.access(addr + off) | (self.access(addr + off + 8) << 64)
             elif op in (0xf9000000, 0xf9400000):
                 addr = self.get(rn) + 8 * ((w >> 10) & 0xfff)
                 if rd == 31:
@@ -129,10 +141,13 @@ def verify_switches(code, calls):
     rng = random.Random(20261208)
     tops = [0x10000, 0x20000, 0x30000]
     cpu.stacks = [(top - 16384, top) for top in tops]
-    states = [[rng.getrandbits(64) for _ in range(31)] + [0x400000 + i * 4, 0x345] for i in range(3)]
+    states = [[rng.getrandbits(64) for _ in range(31)] + [0x400000 + i * 4, 0x345]
+              + [rng.getrandbits(64) for _ in range(64)] + [i << 22, 1 << i] for i in range(3)]
     frames = [cpu.seed(top, s) for top, s in zip(tops, states)]
     cpu.r = states[0][:31]; cpu.sp = tops[0]
-    cpu.sys[0xd5384020], cpu.sys[0xd5384000] = states[0][31:]
+    cpu.sys[0xd5384020], cpu.sys[0xd5384000] = states[0][31:33]
+    cpu.q = [states[0][i] | (states[0][i+1] << 64) for i in range(33, 97, 2)]
+    cpu.sys[FPCR], cpu.sys[FPSR] = states[0][97:]
     current = 0
     checks = 0
     for _ in range(120):
@@ -143,24 +158,34 @@ def verify_switches(code, calls):
             assert c.frame(c.sp) == states[current]
             frames[current] = c.sp
             c.r = [rng.getrandbits(64) for _ in range(31)]
+            c.q = [rng.getrandbits(128) for _ in range(32)]
+            c.sys[FPCR] = 3 << 22; c.sys[FPSR] = 0x1f
             c.r[0] = frames[nxt]
         cpu.run(0x280, dispatch)
         assert cpu.r == states[nxt][:31] and cpu.sp == tops[nxt]
-        assert [cpu.pc, cpu.sys[0xd5384000]] == states[nxt][31:]
+        assert [cpu.pc, cpu.sys[0xd5384000]] == states[nxt][31:33]
+        assert cpu.q == [states[nxt][i] | (states[nxt][i+1] << 64) for i in range(33, 97, 2)]
+        assert [cpu.sys[FPCR], cpu.sys[FPSR]] == states[nxt][97:]
         current = nxt
-        checks += 33
+        checks += 67
         # Model task register changes between synthetic IRQ arrivals.
         states[current][0] = rng.getrandbits(64)
         cpu.r[0] = states[current][0]
+        states[current][33:35] = [rng.getrandbits(64), rng.getrandbits(64)]
+        cpu.q[0] = states[current][33] | (states[current][34] << 64)
     def sync(name, c):
         assert name == 'sync_dispatch' and c.frame(c.sp) == states[current]
         assert c.r[1:3] == [0x96000047, 0x80000000]
         c.access(c.sp + 248, states[current][31] + 4)
+        c.q = [0] * 32
+        c.sys[FPCR] = 0; c.sys[FPSR] = 0
         c.r[0] = c.sp
     cpu.sys[0xd5385200], cpu.sys[0xd5386000] = 0x96000047, 0x80000000
     cpu.run(0x200, sync)
     assert cpu.pc == states[current][31] + 4 and cpu.r == states[current][:31]
     assert cpu.sp == tops[current]
+    assert cpu.q == [states[current][i] | (states[current][i+1] << 64) for i in range(33, 97, 2)]
+    assert [cpu.sys[FPCR], cpu.sys[FPSR]] == states[current][97:]
     return checks
 
 
@@ -189,6 +214,21 @@ def exercise(code, calls):
         pass
     else:
         raise AssertionError("wrong register accepted")
+    bad = bytearray(code)
+    for loc in range(start, len(bad), 4):
+        word, = struct.unpack_from("<I", bad, loc)
+        if word & 0xffc00000 == 0xad000000:
+            struct.pack_into("<I", bad, loc, (word & ~31) | 2)
+            break
+    else:
+        raise AssertionError("missing vector store")
+    try:
+        verify_switches(bytes(bad), calls)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("wrong vector register accepted")
+    print("WRONG_VECTOR_REGISTER_REJECTED")
     print("WRONG_REGISTER_REJECTED")
     print(f'CONTEXT_SWITCH_MODEL_OK switches=120 register_and_status_checks={checks}')
     print('SYNC_FRAME_MODEL_OK cases=1')

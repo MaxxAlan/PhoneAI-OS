@@ -52,6 +52,8 @@ fn fail(msg:&str)->!{print("BOOT_FAIL ");print(msg);print("\n");exit(1)}
     let el:u64;unsafe{asm!("mrs {}, CurrentEL",out(reg)el,options(nomem,nostack));}
     field("ENTRY_EL=",el>>2);
     if el>>2!=1{fail("only EL1 accepted in this slice");}
+    if !arch::init_fpsimd(){fail("FP/SIMD unavailable");}
+    print("FPSIMD_EL1_ENABLED\n");
     let v=ptr::addr_of!(vectors) as u64;
     if v%2048!=0{fail("vector alignment");}
     unsafe{asm!("msr vbar_el1, {}","isb",in(reg)v,options(nostack));asm!("brk #0x42",options(nostack));}

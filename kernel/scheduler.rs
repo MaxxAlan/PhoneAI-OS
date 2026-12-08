@@ -33,6 +33,10 @@ fn stack_bounds(id:usize)->(usize,usize){
     (base,base+STACK_BYTES)
 }
 fn progress_ptr(id:usize)->*mut u64{unsafe{ptr::addr_of_mut!(PROGRESS).cast::<u64>().add(id)}}
+fn vector_sentinel(id:usize, reg:usize)->[u64;2]{
+    let v=((id as u64+1)<<48)|(reg as u64+1);
+    [v,!v]
+}
 fn seed(id:usize)->usize{
     let (_,top)=stack_bounds(id);
     let f=(top-core::mem::size_of::<Frame>()) as *mut Frame;
@@ -40,7 +44,9 @@ fn seed(id:usize)->usize{
     regs[19]=progress_ptr(id) as u64;
     regs[20]=0x1234+id as u64;regs[21]=0x5678+id as u64;regs[22]=0x9abc+id as u64;
     regs[23]=id as u64;
-    unsafe{ptr::write(f,Frame{regs,elr:ptr::addr_of!(task_entry) as u64,spsr:0x345,pad:0});}
+    let q=core::array::from_fn(|reg|vector_sentinel(id,reg));
+    unsafe{ptr::write(f,Frame{regs,elr:ptr::addr_of!(task_entry) as u64,spsr:0x345,pad:0,
+        q,fpcr:(id as u64)<<22,fpsr:1u64<<id});}
     f as usize
 }
 /// Called only from the masked synchronous exception handler. Sender is kernel-derived.
@@ -82,6 +88,10 @@ extern "C" fn irq_dispatch(frame:*mut Frame)->*mut Frame{
             if r.regs[19]!=progress_ptr(task) as u64||r.regs[20]!=0x1234+task as u64
                 ||r.regs[21]!=0x5678+task as u64||r.regs[22]!=0x9abc+task as u64||r.regs[23]!=task as u64{
                 crate::fail("task register corruption");
+            }
+            if r.fpcr!=((task as u64)<<22)||r.fpsr!=(1u64<<task)
+                ||r.q.iter().enumerate().any(|(reg,q)|*q!=vector_sentinel(task,reg)){
+                crate::fail("FP/SIMD context corruption");
             }
             let progress=ptr::read_volatile(progress_ptr(task));
             if progress<=SEEN[task]{crate::fail("task did not progress");}
@@ -127,5 +137,5 @@ pub fn run(){
         crate::field("IPC_SENT=",SENT);crate::field("IPC_RECEIVED=",RECEIVED);
         crate::field("IPC_PENDING=",q.len() as u64);crate::field("IPC_FULL=",FULL);crate::field("IPC_EMPTY=",EMPTY);
     }
-    crate::print("GIC_TIMER_OK\nSCHEDULER_OK\nQOS_WEIGHTED_OK\nIPC_FIFO_OK\n");
+    crate::print("GIC_TIMER_OK\nSCHEDULER_OK\nQOS_WEIGHTED_OK\nIPC_FIFO_OK\nFPSIMD_CONTEXT_OK\n");
 }

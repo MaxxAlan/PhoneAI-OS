@@ -89,3 +89,10 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [ ] Provision the image on an accessible execution host; run both guest RAM profiles offline. No physical hardware purchase is a prerequisite for Foundation.
 
 - [x] Add restricted-host ARM64 context instruction lab; compile the hash-verified source and verify 120 modeled context switches, one sync frame and two negative mutations. This is not full guest acceptance.
+
+## FP/SIMD context sprint (feature branch)
+
+- [x] Implement eager save/restore of all 32 128-bit vector registers and FPCR/FPSR; define checked Rust frame layout.
+- [x] Compile actual AArch64 exception assembly and pass 120 modeled context switches, 8,040 register/status comparisons, synchronous frame and three negative mutations in restricted-host lab.
+- [ ] Cross-compile Rust integration and verify actual QEMU EL1 enablement and task vector/control sentinels on both RAM profiles; do not merge into main before full offline acceptance.
+- [ ] Benchmark eager context overhead and consider safe lazy/context-on-demand policy; SVE/SME, EL0 and SMP remain separate gates.

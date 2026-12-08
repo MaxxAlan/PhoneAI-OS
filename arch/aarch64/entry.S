@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: CC0-1.0 */
+.arch armv8-a+simd
 .section .text.boot, "ax"
 .global _start
 .type _start, %function
@@ -55,9 +56,9 @@ vectors:
     b unexpected
     .balign 128
 
-/* Frame ABI: 31 GPRs, ELR, SPSR, padding = 272 bytes. Softfloat only. */
+/* Frame ABI: GPRs, ELR/SPSR/pad, Q0-Q31, FPCR/FPSR = 800 bytes. */
 .macro SAVE_FRAME
-    sub sp, sp, #272
+    sub sp, sp, #800
     stp x0, x1, [sp, #0]
     stp x2, x3, [sp, #16]
     stp x4, x5, [sp, #32]
@@ -78,6 +79,26 @@ vectors:
     str x9, [sp, #248]
     mrs x9, spsr_el1
     str x9, [sp, #256]
+    stp q0, q1, [sp, #272]
+    stp q2, q3, [sp, #304]
+    stp q4, q5, [sp, #336]
+    stp q6, q7, [sp, #368]
+    stp q8, q9, [sp, #400]
+    stp q10, q11, [sp, #432]
+    stp q12, q13, [sp, #464]
+    stp q14, q15, [sp, #496]
+    stp q16, q17, [sp, #528]
+    stp q18, q19, [sp, #560]
+    stp q20, q21, [sp, #592]
+    stp q22, q23, [sp, #624]
+    stp q24, q25, [sp, #656]
+    stp q26, q27, [sp, #688]
+    stp q28, q29, [sp, #720]
+    stp q30, q31, [sp, #752]
+    mrs x9, fpcr
+    mrs x10, fpsr
+    str x9, [sp, #784]
+    str x10, [sp, #792]
 .endm
 sync_spx:
     SAVE_FRAME
@@ -92,6 +113,26 @@ irq_spx:
     bl irq_dispatch
 restore_frame:
     mov sp, x0
+    ldr x9, [sp, #784]
+    ldr x10, [sp, #792]
+    msr fpcr, x9
+    msr fpsr, x10
+    ldp q0, q1, [sp, #272]
+    ldp q2, q3, [sp, #304]
+    ldp q4, q5, [sp, #336]
+    ldp q6, q7, [sp, #368]
+    ldp q8, q9, [sp, #400]
+    ldp q10, q11, [sp, #432]
+    ldp q12, q13, [sp, #464]
+    ldp q14, q15, [sp, #496]
+    ldp q16, q17, [sp, #528]
+    ldp q18, q19, [sp, #560]
+    ldp q20, q21, [sp, #592]
+    ldp q22, q23, [sp, #624]
+    ldp q24, q25, [sp, #656]
+    ldp q26, q27, [sp, #688]
+    ldp q28, q29, [sp, #720]
+    ldp q30, q31, [sp, #752]
     ldr x9, [sp, #248]
     msr elr_el1, x9
     ldr x9, [sp, #256]
@@ -112,7 +153,7 @@ restore_frame:
     ldp x26, x27, [sp, #208]
     ldp x28, x29, [sp, #224]
     ldr x30, [sp, #240]
-    add sp, sp, #272
+    add sp, sp, #800
     eret
 unexpected:
     mrs x0, esr_el1
