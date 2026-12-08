@@ -21,7 +21,7 @@ All tasks open. Hardware-first, then resource subsystem, then product.
 
 Do not mark complete without artifacts and test logs. No claimed universal binary or GPU/NPU compatibility.
 
-Parallel development: H/K/R/G/N work does not wait on model training. Use explicit fixture backend until real compatible weights exist. See [implementation strategy](docs/IMPLEMENTATION_STRATEGY.md).
+Parallel development: H/K/R/G/N work does not wait on model training. Use explicit fixture backend until real compatible weights exist. See [implementation strategy](docs/en/IMPLEMENTATION_STRATEGY.md).
 
 ## Personal AI product track (parallel with OS foundation)
 
@@ -43,4 +43,4 @@ P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI r
 - [ ] Run F01/F02 on QEMU, retain actual build/boot evidence before enabling more subsystems.
 - [ ] Implement remaining F03–F10 gates incrementally.
 
-See [F0 foundation](docs/F0_FOUNDATION.md), [boot contract](docs/ARM64_BOOT.md), [porting matrix](docs/SOC_PORTING_MATRIX.md), [acceptance](docs/FOUNDATION_ACCEPTANCE.md).
+See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOOT.md), [porting matrix](docs/en/SOC_PORTING_MATRIX.md), [acceptance](docs/en/FOUNDATION_ACCEPTANCE.md).

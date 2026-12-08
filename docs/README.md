@@ -1,11 +1,15 @@
-# Documentation index
+# Documentation locales
 
-Đặc tả thiết kế; Planned không đồng nghĩa Implemented hoặc Verified. Bắt đầu bằng [SOC_RESEARCH](SOC_RESEARCH.md), [HARDWARE_ABSTRACTION](HARDWARE_ABSTRACTION.md), [RESOURCE_MANAGER](RESOURCE_MANAGER.md), sau đó [ARCHITECTURE](ARCHITECTURE.md), [KERNEL_AI](KERNEL_AI.md), [AI_INTERACTION](AI_INTERACTION.md), [PHONEAI_MODEL](PHONEAI_MODEL.md), [AI_RUNTIME](AI_RUNTIME.md), [ADAPTIVE_AI](ADAPTIVE_AI.md), [UI_DESIGN](UI_DESIGN.md), [GRAPHICS_NTC](GRAPHICS_NTC.md), [SECURITY](SECURITY.md), [BUILD_AND_TEST](BUILD_AND_TEST.md), [IMPLEMENTATION_STRATEGY](IMPLEMENTATION_STRATEGY.md). Thực hiện theo [TASK.md](../TASK.md). Không có game metaphor hoặc CLI product.
+- [English — canonical documentation](en/README.md)
+- [Tiếng Việt](vi/README.md)
 
-## Product requirements
+## Localization policy
 
-Read [PRODUCT_VISION](PRODUCT_VISION.md), [PERSONAL_INTELLIGENCE](PERSONAL_INTELLIGENCE.md), [PROACTIVE_EXECUTION](PROACTIVE_EXECUTION.md), and [HUMAN_DEVELOPMENT](HUMAN_DEVELOPMENT.md) before implementation. These define the intended personal AI experience, not existing functionality.
+- Default repository README and engineering roadmap: English.
+- Localized README: `README.<locale>.md`; localized documents: `docs/<locale>/`.
+- Use one prose language per document; language selectors, identifiers, acronyms, code and source titles are exceptions.
+- English specifications are authoritative for implementation. Update English first, then translate; preserve acceptance criteria, evidence status, API names and links.
+- Missing translations link to the English source explicitly; do not publish machine-generated placeholders or mixed-language pages as complete translations.
+- New locales use BCP 47 language tags. Future runtime localization must use stable message IDs, locale resources and fallback rather than embedding translated strings in system logic; no runtime i18n has been implemented yet.
 
-## Foundation 0.1
-
-Start with [F0_FOUNDATION](F0_FOUNDATION.md), [ARM64_BOOT](ARM64_BOOT.md), [SOC_PORTING_MATRIX](SOC_PORTING_MATRIX.md) and [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md). These are design baselines; hardware and kernel tests remain open.
+Current coverage: all technical specifications in English; Vietnamese product README, documentation index and four product specifications. The remaining technical translations are pending.

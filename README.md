@@ -1,21 +1,22 @@
 # PhoneAI-OS
 
-**A bare-metal, AI-specialized mobile operating system for ARM64 and edge devices.**
+[English](README.md) · [Tiếng Việt](README.vi.md)
 
-PhoneAI-OS là hệ điều hành độc lập, với inference AI native trong kernel, kiến trúc Core-first đa chuyên gia và giao diện cảm ứng tối giản lấy cảm hứng từ iOS 17. Không phụ thuộc Linux/Android, agent CLI, dịch vụ inference ngoài hay một dự án huấn luyện cụ thể.
+**A bare-metal, AI-native mobile operating system for ARM64 and edge devices.**
 
-**Trạng thái: Pre-alpha — đặc tả thiết kế.** Chưa có kernel, GUI, driver, trọng số sản phẩm hoặc thiết bị được nghiệm thu. Phát triển OS không phải chờ huấn luyện LLM hoàn thành.
+*For everyone. For the future.*
 
-## Tầm nhìn sản phẩm
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey)](LICENSE)
+[![Status: Design](https://img.shields.io/badge/Status-Pre--alpha-orange)](docs/en/README.md)
+[![Donate via PayPal](https://img.shields.io/badge/Support-PayPal-003087?logo=paypal)](https://paypal.me/ManhHoang950)
 
-Mỗi người có một AI cá nhân thường trực, hiểu mục tiêu, sở thích, khó khăn và công việc của chính họ; giúp họ học, sáng tạo, làm việc và tiến bộ. Điện thoại không chỉ đợi thao tác: khi được người dùng cho phép, AI ghi nhận điều cần làm, chủ động nghiên cứu, lập kế hoạch, xây dựng và kiểm chứng sản phẩm trong thời gian rảnh hoặc qua đêm. Khi người dùng trở lại, họ nhận được kết quả thực tế, bài tập, lộ trình và các bước tiếp theo, cùng bằng chứng và những phần chưa hoàn thành.
+## Vision
 
-Mục tiêu dài hạn là trí tuệ tổng quát cá nhân (personal AGI). Đây là tầm nhìn nghiên cứu, không phải năng lực đã đạt hay cam kết hoàn thành mọi việc trong một đêm. PhoneAI-OS tìm cách giảm rào cản tiếp cận tri thức và công cụ, hỗ trợ tối đa quyền tự chủ và năng lực của người dùng. AI phải tăng năng lực của con người, không thay thế quyền quyết định, ép phụ thuộc hay giả vờ biết mọi thứ. Tận dụng phần cứng đến giới hạn vận hành an toàn, có kiểm chứng; không đánh đổi độ bền, bảo mật, giấc ngủ hay sự riêng tư.
+Every person deserves a personal AI that understands their goals, interests, difficulties and ambitions. PhoneAI-OS aims to turn mobile devices from passive tools into active partners in learning, creativity and work.
 
-- [Product vision and principles](docs/PRODUCT_VISION.md)
-- [Personal intelligence and goal memory](docs/PERSONAL_INTELLIGENCE.md)
-- [Proactive and overnight execution](docs/PROACTIVE_EXECUTION.md)
-- [Learning and creative development](docs/HUMAN_DEVELOPMENT.md)
+With the user's permission, the system should remember unfinished ideas, research opportunities, plan tasks and build or verify deliverables during idle time or overnight. When the user returns, they should receive useful results, learning materials, reviewable changes and honest reports of remaining work.
+
+Personal artificial general intelligence (AGI) is the long-term research vision, not an achieved capability. The system should expand human agency, reduce barriers to knowledge and make the most of available hardware without compromising privacy, safety or reliability.
 
 ## Architecture
 
@@ -39,55 +40,41 @@ flowchart TD
   B --> H["CPU / GPU / NPU / RAM / peripherals"]
 ```
 
-Một kernel core, HAL chuẩn hóa và BSP riêng từng SoC/board. Core là đầu mối AI mặc định, chuyên gia nạp theo nhu cầu. Tool execution, quyền truy cập, tài nguyên và cập nhật đều do thành phần hệ thống xác định, không do model tự cấp quyền. UI và chức năng thiết yếu vẫn hoạt động khi chưa có AI.
+One shared ARM64 kernel, a portable hardware abstraction layer and board-specific support packages. Native inference uses a Core-first, multi-specialist architecture; resource management, permission checks and device controls remain deterministic. The graphical shell is touch-first and minimal, inspired by iOS 17. No Linux, Android, external inference service or particular training project is required at runtime.
 
-## Documentation
+## Project status
 
-- [Mục lục](docs/README.md)
-- [Nghiên cứu SoC](docs/SOC_RESEARCH.md)
-- [HAL, BSP và driver](docs/HARDWARE_ABSTRACTION.md)
-- [Resource Manager](docs/RESOURCE_MANAGER.md)
-- [Kiến trúc OS](docs/ARCHITECTURE.md)
-- [Kernel AI](docs/KERNEL_AI.md)
-- [AI interaction and durable tasks](docs/AI_INTERACTION.md)
-- [PhoneAI model architecture](docs/PHONEAI_MODEL.md)
-- [AI runtime contract](docs/AI_RUNTIME.md)
-- [Adaptive AI](docs/ADAPTIVE_AI.md)
-- [Native UI](docs/UI_DESIGN.md)
-- [NTC graphics](docs/GRAPHICS_NTC.md)
-- [Security](docs/SECURITY.md)
-- [Build and acceptance](docs/BUILD_AND_TEST.md)
-- [Implementation strategy](docs/IMPLEMENTATION_STRATEGY.md)
-- [F0 hardware and kernel specification](docs/F0_FOUNDATION.md)
-- [ARM64 boot contract](docs/ARM64_BOOT.md)
-- [SoC portability dossiers](docs/SOC_PORTING_MATRIX.md)
-- [Foundation 0.1 acceptance](docs/FOUNDATION_ACCEPTANCE.md)
-- [Roadmap](TASK.md)
+**Pre-alpha: design and research.** The repository contains specifications, not a bootable operating system. No production model, kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
 
-Tham khảo kỹ thuật phần cứng/inference: embodiOS (Apache-2.0), NVIDIA RTXNTC. Không nhập code hoặc trọng số ở giai đoạn đặc tả. Host Linux có thể dùng cross-compile, không phải guest runtime. Chưa có lệnh build/flash PhoneAI-OS. Không flash điện thoại khi chưa có recovery.
+The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. All acceptance gates are currently untested.
 
-## Dành cho tương lai — For the future
+| Area | Documentation |
+| --- | --- |
+| Product | [Vision](docs/en/PRODUCT_VISION.md) · [Personal intelligence](docs/en/PERSONAL_INTELLIGENCE.md) · [Proactive execution](docs/en/PROACTIVE_EXECUTION.md) · [Human development](docs/en/HUMAN_DEVELOPMENT.md) |
+| Hardware | [SoC research](docs/en/SOC_RESEARCH.md) · [Porting matrix](docs/en/SOC_PORTING_MATRIX.md) · [HAL and BSP](docs/en/HARDWARE_ABSTRACTION.md) |
+| Kernel | [Architecture](docs/en/ARCHITECTURE.md) · [Foundation 0.1](docs/en/F0_FOUNDATION.md) · [ARM64 boot](docs/en/ARM64_BOOT.md) · [Resource manager](docs/en/RESOURCE_MANAGER.md) |
+| Intelligence | [Kernel AI](docs/en/KERNEL_AI.md) · [Model architecture](docs/en/PHONEAI_MODEL.md) · [Runtime](docs/en/AI_RUNTIME.md) · [Interaction](docs/en/AI_INTERACTION.md) · [Adaptive AI](docs/en/ADAPTIVE_AI.md) |
+| Experience | [Native UI](docs/en/UI_DESIGN.md) · [Neural texture compression](docs/en/GRAPHICS_NTC.md) |
+| Engineering | [Security](docs/en/SECURITY.md) · [Implementation strategy](docs/en/IMPLEMENTATION_STRATEGY.md) · [Build and test](docs/en/BUILD_AND_TEST.md) · [Foundation acceptance](docs/en/FOUNDATION_ACCEPTANCE.md) |
 
-> PhoneAI-OS không được xây dựng để độc quyền tri thức hay công nghệ, mà để góp phần mở rộng cơ hội phát triển của mỗi con người.
->
-> Hiện tại dự án còn thiếu kinh phí, tài nguyên tính toán, thiết bị thử nghiệm và nhân lực. Tầm nhìn vẫn là xây dựng một hệ điều hành AI cá nhân dành cho mọi người.
->
-> Nếu chưa thể hoàn thành hôm nay, hy vọng những người đến sau có thể tiếp tục phát triển nó.
+[Documentation index](docs/en/README.md) · [Roadmap](TASK.md) · [Localization](docs/README.md)
 
-Mọi đóng góp tự nguyện về nghiên cứu, kiến trúc, mã nguồn, kiểm thử, tài nguyên tính toán và phần cứng đều được trân trọng. Không có cam kết về tiến độ hoặc nguồn tài trợ chưa được xác nhận.
+## Contribute
 
-## Support the project — Ủng hộ dự án
+Research, systems engineering, driver development, documentation, testing and hardware expertise are welcome. Start with the roadmap and acceptance criteria. Report evidence rather than claiming support for untested hardware.
+
+Technical references include embodiOS (Apache-2.0) and NVIDIA RTXNTC. No upstream code or model weights have been imported. A Linux development host is permitted; the target OS remains independent. Do not flash a phone before a verified recovery path exists.
+
+## Support the project
+
+PhoneAI-OS is an independent public-domain research project with limited funding, compute resources, test devices and contributors. Voluntary contributions help support development infrastructure, ARM64 hardware and research. Donations are not required to use the project and do not guarantee any delivery date or feature.
 
 [Donate via PayPal](https://paypal.me/ManhHoang950)
 
-PhoneAI-OS is an independent public-domain research project with limited funding, compute, test hardware and contributors. Voluntary donations help support development infrastructure, ARM64 test devices and research. Contributions of code, testing, documentation and expertise are equally welcome. Donations are not required to use the project and do not purchase a guaranteed delivery date or feature.
+If we cannot finish this work today, we hope those who come after us can continue it.
 
-Mọi đóng góp đều tự nguyện, không phải điều kiện sử dụng dự án. Liên kết PayPal được chủ dự án xác nhận.
+## License
 
-## Bản quyền — No rights reserved
-
-Nội dung nguyên gốc thuộc quyền sở hữu của dự án trong kho này được hiến tặng cho phạm vi công cộng theo [CC0 1.0 Universal](LICENSE), trong phạm vi pháp luật cho phép. Mọi người có thể sử dụng, sao chép, sửa đổi, phát triển và phân phối lại, kể cả vì mục đích thương mại, không cần xin phép hay bắt buộc ghi công theo CC0.
-
-CC0 không loại bỏ quyền sở hữu của bên thứ ba, không cấp quyền sáng chế hoặc nhãn hiệu. Mã nguồn, model, dữ liệu, firmware và tài sản của bên thứ ba (nếu được tích hợp về sau) vẫn tuân theo điều khoản gốc; các thành phần có điều khoản riêng phải được ghi rõ. Dự án được cung cấp AS IS, không bảo hành.
+Original project materials are dedicated to the public domain under [CC0 1.0 Universal](LICENSE), to the extent permitted by law. They may be used, modified and redistributed, including commercially, without mandatory attribution. Third-party code, models, data, firmware and assets retain their own terms. CC0 does not grant patent or trademark rights. The project is provided as is, without warranty.
 
 **For everyone. For the future.**

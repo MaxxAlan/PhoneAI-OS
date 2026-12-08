@@ -6,7 +6,7 @@ The OS helps each person develop their own capabilities. Personalization is base
 
 Goal → prerequisites/skill map → diagnostic (optional) → individualized curriculum → explanation with examples → guided practice → independent problem solving → feedback → spaced review → mastery evidence → updated plan. Use trusted course sources and user-permitted material. Offer different difficulty, accessibility, language and modality. Generate answer keys and verify with independent solvers/rubrics where possible; label uncertainty. Use retrieval practice and feedback; do not promise passing a course or substitute for assessment rules. Preserve user effort; offer hints before solutions when the user prefers.
 
-Example: “Làm sao để qua môn?” → identify syllabus and exam constraints → diagnose topics → overnight prepare prioritized plan and exercises with solutions and review schedule → next morning user studies and receives feedback → adjust based on actual answers, not guessed mastery.
+Example: “How can I pass this course?” → identify syllabus and exam constraints → diagnose topics → overnight prepare prioritized plan and exercises with solutions and review schedule → next morning user studies and receives feedback → adjust based on actual answers, not guessed mastery.
 
 ## Creativity and projects
 
