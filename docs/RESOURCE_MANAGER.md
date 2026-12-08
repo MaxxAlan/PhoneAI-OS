@@ -31,6 +31,6 @@ Proposed urm_reserve, urm_release, urm_submit, urm_cancel, urm_snapshot, urm_pre
 
 References: https://developer.apple.com/documentation/xcode/identifying-high-memory-use-with-jetsam-event-reports ; https://developer.apple.com/library/archive/documentation/Performance/Conceptual/EnergyGuide-iOS/PrioritizeWorkWithQoS.html
 
-## Grew residency and heterogeneous execution
+## Core and specialist residency and heterogeneous execution
 
 Keep Core resident only when budget permits; prioritize its interactive jobs. Maintain an expert registry with model format, byte estimate, supported ops, backend compatibility, load cost and measured latency. Admit one expert at a time per request in the initial Core-first contract. Use lazy load, read-only shared pages, scratch reuse and bounded caches; evict inactive experts before active Core state, and preserve kernel/UI reserves. Never assume one memory copy when a backend requires staging or DMA buffers. URM owns admission, placement and cancellation; Core only proposes semantic tasks. If an expert cannot fit or backend lacks an operator, return typed unavailable/resource error or explicitly ask for a smaller scope; no covert cloud fallback. Estimate recurrent state separately from dense KV. Context sizes and Core residency thresholds are per board measured policy, not hardcoded promises.

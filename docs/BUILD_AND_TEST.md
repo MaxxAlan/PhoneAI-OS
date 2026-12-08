@@ -9,8 +9,8 @@ No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest rem
 | K1 | QEMU boot, real embedded LLM output, scalar/NEON parity |
 | R0 | URM allocation/pressure/QoS/timeout mock and QEMU tests |
 | G0 | Native framebuffer/touch/compositor, frame deadlines under AI |
-| N0 | Native NGU typed tools, consent, task restart |
-| M0 | Approved Grew release, schema/tokenizer/graph validation and scalar native parity |
+| N0 | Native typed tools, consent, task restart |
+| M0 | Approved PhoneAI-compatible model release, schema/tokenizer/graph validation and scalar native parity |
 | M1 | Core-only, expert-only and separately integrated Core-first routing gates |
 | M2 | Expert admission/eviction, failed calls, cancellation, signed upgrade and rollback |
 | H1 | Real board boot, drivers, thermals, power, recovery |
@@ -18,3 +18,5 @@ No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest rem
 | H2 | Smartphone port, full device acceptance |
 
 All gates NOT RUN. QEMU is not proof of physical mobile performance. Record logs, hashes, commands, configurations and pass/fail/blocked. Define resource/performance thresholds per board before evaluation.
+
+Model-independent gates K0/R0/G0/N0 may proceed with no production checkpoint. K1 may use a clearly labeled inference fixture. M0–M2 require compatible real model artifacts for production acceptance; simulated results never satisfy these gates.

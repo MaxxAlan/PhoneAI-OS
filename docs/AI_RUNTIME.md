@@ -1,18 +1,18 @@
-# Grew integration — architecture decision and deployment contract
+# Native AI runtime — architecture and deployment contract
 
-Status: accepted direction, implementation pending. The owner-selected self-improvement lab is a separate private project. This public specification records only the intended integration boundary; no private source, datasets, checkpoints or credentials are redistributed.
+Status: architecture specification; implementation pending. All components and interfaces belong to the PhoneAI-OS design. No particular external model, training lab or CLI is required.
 
 ## Responsibilities
 
 | Component | Placement | Responsibility |
 |---|---|---|
-| Grew Core | Native AI subsystem | Default entry, multilingual understanding, direct answers and bounded delegation |
-| Grew Reasoning | On-demand expert | Multi-step reasoning and answer checks |
-| Grew specialists | On-demand expert registry | Natural language, translation, vision, speech/audio, and other verified domain abilities |
-| Grew Runtime | Native kernel integration | Validate route and artifact compatibility, inference lifecycle; ask URM for resources |
-| NGU interaction | Native service/UI | Durable tasks, tools, memory context and receipts |
-| Forge | Host training/build lab; inference engine ported separately | Prepare data, train, package candidate; native inference kernels via audited freestanding port |
-| Challenge | Independent host evaluation; device preflight | Evaluate and approve release candidates, regression checks |
+| Core | Native AI subsystem | Default entry, multilingual understanding, direct answers and bounded delegation |
+| Reasoning | On-demand expert | Multi-step reasoning and answer checks |
+| Specialists | On-demand expert registry | Natural language, translation, vision, speech/audio, and other verified domain abilities |
+| AI Runtime | Native kernel integration | Validate route and artifact compatibility, inference lifecycle; ask URM for resources |
+| AI interaction service | Native service/UI | Durable tasks, tools, memory context and receipts |
+| Training/export | Outside OS build | Prepare data, train, package candidate through portable release contract |
+| Independent evaluation | Host-side; device preflight | Evaluate and approve release candidates, regression checks |
 | URM | Kernel | Deterministic memory, compute, bandwidth, QoS, thermal and energy policy |
 
 ## Request contract (proposed, version 1)
@@ -30,7 +30,7 @@ Manifest: release_id, role_id, architecture revision, graph/ops version, tensor 
 3. Process request; Core answers, asks, or proposes ordered expert plan.
 4. Runtime validates plan, asks URM for budget and supported backend, loads only needed approved expert.
 5. Run bounded cancellable inference, release scratch and idle expert pages; Core synthesizes results.
-6. NGU sends proposed OS action through capability broker; verify actual result and persist receipt.
+6. Interaction service sends proposed OS action through capability broker; verify actual result and persist receipt.
 7. Adapt local memory only with user policy. Signed model updates use atomic staging, health check and rollback.
 
 ## Native context and resource limits
@@ -40,3 +40,7 @@ Do not conflate a large retrieval corpus with tokens processed by the model in o
 ## Acceptance
 
 Boot fixture parity first, then approved Core parity, then one verified specialist, then multi-expert sequential dependency scenario. Validate independent Core/expert quality; distinguish deterministic adapter tests from actual neural outputs. Include malformed decision, missing fields, unavailable specialist, pressure, cancellation, thermal throttling, reboot, consent refusal, invalid signature, interrupted update and rollback. No silent substitute or cloud inference. Current gates not run.
+
+## Model-independent development interface
+
+Proposed versioned operations: model_probe(manifest), model_load(handle,budget), session_open(model,limits), infer_submit(session,request), infer_poll(job), infer_cancel(job), session_close(session), model_unload(handle). Every call returns a typed status, not a string pretending to succeed. A deterministic fixture backend implements the same interface and emits explicit fixture markers; no production accuracy claims may derive from it. Native CPU/GPU/NPU backends register supported operations, types, memory alignment, cancellation and synchronization constraints. A release cannot register arbitrary executable code through its manifest.
