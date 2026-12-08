@@ -96,3 +96,10 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Compile actual AArch64 exception assembly and pass 120 modeled context switches, 8,040 register/status comparisons, synchronous frame and three negative mutations in restricted-host lab.
 - [ ] Cross-compile Rust integration and verify actual QEMU EL1 enablement and task vector/control sentinels on both RAM profiles; do not merge into main before full offline acceptance.
 - [ ] Benchmark eager context overhead and consider safe lazy/context-on-demand policy; SVE/SME, EL0 and SMP remain separate gates.
+
+## Native integer tensor primitives (feature branch)
+
+- [x] Add Rust scalar INT8/Q4×Q8 reference APIs and ARMv8-A baseline NEON dot product assembly.
+- [x] Compile tensor assembly and execute its instruction subset in the restricted-host lab: 10,037 INT8 and 4,096 packed-Q4 fixture comparisons; two negative mutations rejected.
+- [ ] Compile Rust scalar/wrapper integration and run 2,048 actual scalar/NEON parity checks in each QEMU guest profile.
+- [ ] Implement scale application, quantized model loader, tensor matrix operators and numerical/performance validation. No real model execution yet.

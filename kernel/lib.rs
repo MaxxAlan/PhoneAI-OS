@@ -4,3 +4,4 @@ pub mod memory;
 pub mod dtb;
 pub mod task;
 pub mod resource;
+pub mod tensor;
