@@ -34,3 +34,13 @@ Parallel development: H/K/R/G/N work does not wait on model training. Use explic
 - [ ] P6 Measure user-defined outcomes, learning transfer, project milestones, standby drain, energy/work and sustained performance; iterate without engagement optimization.
 
 P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI remains the research vision, not a completed milestone.
+
+## F0 baseline and next sprint
+
+- [x] Write initial ARM64 boot, HAL policy, candidate dossiers and F01–F10 design baseline (documentation only).
+- [ ] Complete per-SKU hardware dossiers and review architecture decisions; H0 remains open.
+- [ ] Pin Rust/QEMU toolchain and build a minimal freestanding ARM64 ELF with serial diagnostics.
+- [ ] Run F01/F02 on QEMU, retain actual build/boot evidence before enabling more subsystems.
+- [ ] Implement remaining F03–F10 gates incrementally.
+
+See [F0 foundation](docs/F0_FOUNDATION.md), [boot contract](docs/ARM64_BOOT.md), [porting matrix](docs/SOC_PORTING_MATRIX.md), [acceptance](docs/FOUNDATION_ACCEPTANCE.md).

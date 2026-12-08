@@ -58,6 +58,10 @@ Một kernel core, HAL chuẩn hóa và BSP riêng từng SoC/board. Core là đ
 - [Security](docs/SECURITY.md)
 - [Build and acceptance](docs/BUILD_AND_TEST.md)
 - [Implementation strategy](docs/IMPLEMENTATION_STRATEGY.md)
+- [F0 hardware and kernel specification](docs/F0_FOUNDATION.md)
+- [ARM64 boot contract](docs/ARM64_BOOT.md)
+- [SoC portability dossiers](docs/SOC_PORTING_MATRIX.md)
+- [Foundation 0.1 acceptance](docs/FOUNDATION_ACCEPTANCE.md)
 - [Roadmap](TASK.md)
 
 Tham khảo kỹ thuật phần cứng/inference: embodiOS (Apache-2.0), NVIDIA RTXNTC. Không nhập code hoặc trọng số ở giai đoạn đặc tả. Host Linux có thể dùng cross-compile, không phải guest runtime. Chưa có lệnh build/flash PhoneAI-OS. Không flash điện thoại khi chưa có recovery.
@@ -71,6 +75,14 @@ Tham khảo kỹ thuật phần cứng/inference: embodiOS (Apache-2.0), NVIDIA 
 > Nếu chưa thể hoàn thành hôm nay, hy vọng những người đến sau có thể tiếp tục phát triển nó.
 
 Mọi đóng góp tự nguyện về nghiên cứu, kiến trúc, mã nguồn, kiểm thử, tài nguyên tính toán và phần cứng đều được trân trọng. Không có cam kết về tiến độ hoặc nguồn tài trợ chưa được xác nhận.
+
+## Support the project — Ủng hộ dự án
+
+[Donate via PayPal](https://paypal.me/ManhHoang950)
+
+PhoneAI-OS is an independent public-domain research project with limited funding, compute, test hardware and contributors. Voluntary donations help support development infrastructure, ARM64 test devices and research. Contributions of code, testing, documentation and expertise are equally welcome. Donations are not required to use the project and do not purchase a guaranteed delivery date or feature.
+
+Mọi đóng góp đều tự nguyện, không phải điều kiện sử dụng dự án. Liên kết PayPal được chủ dự án xác nhận.
 
 ## Bản quyền — No rights reserved
 

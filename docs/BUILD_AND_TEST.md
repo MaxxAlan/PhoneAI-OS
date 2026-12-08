@@ -32,3 +32,7 @@ Model-independent gates K0/R0/G0/N0 may proceed with no production checkpoint. K
 | P4 | Independent user studies: learning retention/transfer, project milestones, usefulness, accessibility and sustained hardware performance |
 
 P0–P2 use deterministic fixtures before production weights; P3–P4 require real artifacts and hardware. No gate certifies AGI or guarantees human outcomes. See [PRODUCT_VISION](PRODUCT_VISION.md).
+
+## Foundation 0.1
+
+See [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md) for F01–F10 and [ARM64_BOOT](ARM64_BOOT.md) for the proposed boot configuration. All remain NOT RUN. These gates do not require a trained LLM.

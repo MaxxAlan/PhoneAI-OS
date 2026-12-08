@@ -5,3 +5,7 @@
 ## Product requirements
 
 Read [PRODUCT_VISION](PRODUCT_VISION.md), [PERSONAL_INTELLIGENCE](PERSONAL_INTELLIGENCE.md), [PROACTIVE_EXECUTION](PROACTIVE_EXECUTION.md), and [HUMAN_DEVELOPMENT](HUMAN_DEVELOPMENT.md) before implementation. These define the intended personal AI experience, not existing functionality.
+
+## Foundation 0.1
+
+Start with [F0_FOUNDATION](F0_FOUNDATION.md), [ARM64_BOOT](ARM64_BOOT.md), [SOC_PORTING_MATRIX](SOC_PORTING_MATRIX.md) and [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md). These are design baselines; hardware and kernel tests remain open.

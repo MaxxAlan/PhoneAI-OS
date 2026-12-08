@@ -34,3 +34,7 @@ Exact SoC and board revision; public technical reference and access status; boot
 - https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/
 
 Apple Silicon is a research reference, not a promise to install on iPhones. Start with QEMU virt, then a documented edge board, then one unlockable smartphone with tested recovery.
+
+## F0 continuation
+
+See [SOC_PORTING_MATRIX](SOC_PORTING_MATRIX.md) for source-backed initial candidate dossiers and the block-by-block evidence requirements. Product-family names above are inventory leads, not certifications. Current reference target is QEMU virt; physical candidate selection and detailed per-SKU research are not complete.

@@ -18,3 +18,7 @@ Use standard Arm interfaces (PSCI, SCMI, GIC, SMMU) when firmware implements the
 Proposed tree: arch/aarch64/, kernel/, hal/, soc/{qcom,mediatek,exynos,tensor,apple,rockchip,allwinner}/, boards/, drivers/, ai/, graphics/, services/, shell/, tests/. Paths are planned, not present. Board manifest includes SoC/revision, firmware requirements, capability flags, memory reservations, OPP source and driver status.
 
 Bring-up sequence: serial/recovery → MMU/timer/GIC → allocator → storage → framebuffer/input → power/thermal → GPU/NPU → remaining peripherals. QEMU validates generic paths only. Each driver has unit/mock, fault injection, hardware acceptance and fallback test. No certification by family name.
+
+## Foundation ABI
+
+See [F0_FOUNDATION](F0_FOUNDATION.md) for typed result contracts and initial workspace; [ARM64_BOOT](ARM64_BOOT.md) for BootInfo v1 normalization. QEMU virt first; no assumption that physical phone firmware implements the same handoff.
