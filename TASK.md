@@ -11,7 +11,9 @@ All tasks open. Hardware-first, then resource subsystem, then product.
 - [ ] K1 Integrate verified embedded LLM and cancellable jobs; benchmark RAM/latency under pressure.
 - [ ] G0 Native framebuffer/compositor/input and clean mobile shell.
 - [ ] N0 Native NGU interaction ABI, capability broker, durable state.
-- [ ] M0 Prepare clean data, evaluate and train dedicated PhoneAI checkpoint.
+- [ ] M0 Coordinate with Grew lab: freeze release contract, approved Core/expert weights, typed plan schema and independent evaluation.
+- [ ] M1 Implement native tensor loader and freestanding inference operator parity; integrate Core-first routing with URM.
+- [ ] M2 Validate sequential delegation, unavailable expert, load/eviction, pressure, cancellation and signed rollback. Keep host training outside guest.
 - [ ] A0 Local memory and preference adaptation with consent/reset.
 - [ ] H3 Port actual edge board and mobile drivers, validate power/thermal.
 - [ ] G1 NTC asset pipeline and hardware-specific decoder/fallback.

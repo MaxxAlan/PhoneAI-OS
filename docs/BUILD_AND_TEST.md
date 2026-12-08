@@ -10,7 +10,9 @@ No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest rem
 | R0 | URM allocation/pressure/QoS/timeout mock and QEMU tests |
 | G0 | Native framebuffer/touch/compositor, frame deadlines under AI |
 | N0 | Native NGU typed tools, consent, task restart |
-| M0 | PhoneAI checkpoint evaluation and quantized kernel inference |
+| M0 | Approved Grew release, schema/tokenizer/graph validation and scalar native parity |
+| M1 | Core-only, expert-only and separately integrated Core-first routing gates |
+| M2 | Expert admission/eviction, failed calls, cancellation, signed upgrade and rollback |
 | H1 | Real board boot, drivers, thermals, power, recovery |
 | G1 | NTC/fallback quality and memory tests |
 | H2 | Smartphone port, full device acceptance |
