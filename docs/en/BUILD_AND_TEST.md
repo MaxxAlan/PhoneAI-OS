@@ -47,4 +47,8 @@ Baseline evidence: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/479906135
 
 Guest evidence: 256 MiB: 65,250 free pages, 286 reserved; 512 MiB: 130,786 free pages, 286 reserved. Both reported EL1, EXCEPTION_RECOVERY_OK, DTB_VALIDATED, ALLOCATOR_OK and PHONEAI_BOOT_OK. The guest exhaustion check uses a two-page fixture; no full physical-pool stress, MMU, interrupt scheduling or real device acceptance yet.
 
-The current execution sprint adds EL1 MMU, alias mapping/protection faults and a two-task GICv2 timer-driven preemption proof. CI validates 120 interrupts/switches on both RAM profiles; results pending. See [kernel execution](KERNEL_EXECUTION.md). Previous evidence applies to its exact revision only.
+The current execution sprint adds EL1 MMU, alias mapping/protection faults and a two-task GICv2 timer-driven preemption proof. CI validated 120 interrupts/switches on both RAM profiles in revision 25a3b7c. See [kernel execution](KERNEL_EXECUTION.md). Previous evidence applies to its exact revision only.
+
+## Execution sprint evidence
+
+[Actions run 47993377008](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47993377008) passed cross-build, five Rust host tests, seven language host tests and both guest runs. First attempt (e0f4e0b, run 47993258163) failed Rust compilation because a mutable static field projection required unsafe; fix 25a3b7c uses raw aligned stack addresses. The passing revision checks EL1 MMU activation, alias coherence, permission/translation fault recovery, timer monotonicity and 120 IRQ-driven switches per profile. Both tasks advanced independently and register sentinels survived. No general-purpose scheduler, SMP, userspace, or hardware performance claim.

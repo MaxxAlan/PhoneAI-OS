@@ -37,9 +37,11 @@ The new kernel is not presumed to pass based on the previous revision. Full F03�
 | F03 | PARTIAL — EL1 vector alignment and controlled BRK recovery verified; additional fault and entry cases pending |
 | F04 | PARTIAL — DTB memory sizes and reservations on two QEMU configurations; wider DTB validation pending |
 | F05 | PARTIAL — real guest allocation/free/reuse, small-pool exhaustion and host unit tests; full-pool stress pending |
-| F06–F09 | NOT IMPLEMENTED |
+| F06 | PASS (initial QEMU scope) — 120 acknowledged timer IRQs, monotonic counter, both profiles |
+| F07 | PASS (initial QEMU scope) — two independent tasks, 120 IRQ-driven switches, checked register sentinels and frame bounds |
+| F08–F09 | PARTIAL — QEMU board adapter and coarse counter/page accounting; general HAL capabilities and per-task resource ownership pending |
 | F10 | PARTIAL — current CI green, full Foundation gate set not implemented |
 
 No production-ready kernel or physical device claim is made.
 
-New implementation under validation: [kernel execution](KERNEL_EXECUTION.md). F06/F07 require real interrupt and context-switch logs; no PASS until this revision's run is inspected.
+New implementation: [kernel execution](KERNEL_EXECUTION.md). [Actions run 47993377008](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47993377008) on 25a3b7c passed both RAM profiles and all scoped markers. MMU and controlled VM faults passed. F06/F07 are accepted for this two-task QEMU proof only. Broader F03–F05, F08–F10 and production gates remain open.

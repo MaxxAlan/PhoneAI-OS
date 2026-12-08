@@ -45,7 +45,7 @@ Một nhân ARM64 dùng chung, lớp trừu tượng phần cứng và gói hỗ
 
 **Tiền alpha: thiết kế và nghiên cứu.** Kho mã hiện chứa đặc tả và nguyên mẫu khởi động độc lập đầu tiên, bản nguyên mẫu C/Assembly đã khởi động thành công trên QEMU; bản Rust mới đã vượt qua kiểm thử khởi động trên QEMU với RAM 256 và 512 MiB, phục hồi ngoại lệ và cấp phát trang nhớ. Chưa nghiệm thu nhân đầy đủ, trình điều khiển, giao diện, model sản phẩm hay thiết bị thật. Phát triển hệ điều hành không cần chờ huấn luyện model.
 
-Mốc đầu tiên là Foundation 0.1: nhân ARM64 độc lập khởi động trên QEMU, có phát hiện bộ nhớ, cấp phát, xử lý ngoại lệ, ngắt, lập lịch và thống kê tài nguyên. F01/F02 đã đạt; F03–F05 có bằng chứng thử nghiệm giới hạn, chưa nghiệm thu đầy đủ.
+Mốc đầu tiên là Foundation 0.1: nhân ARM64 độc lập khởi động trên QEMU, có phát hiện bộ nhớ, cấp phát, xử lý ngoại lệ, ngắt, lập lịch và thống kê tài nguyên. F01/F02 đã đạt; F03–F07 có bằng chứng thử nghiệm giới hạn, chưa nghiệm thu đầy đủ.
 
 - [Mục lục tài liệu tiếng Việt](docs/vi/README.md)
 - [Tầm nhìn sản phẩm](docs/vi/PRODUCT_VISION.md)
@@ -79,4 +79,4 @@ Nội dung nguyên gốc thuộc quyền sở hữu dự án được hiến t�
 
 **Dành cho mọi người. Dành cho tương lai.**
 
-Bản tiếp theo bổ sung MMU EL1, ánh xạ trang, ngắt GICv2, bộ định thời ARM và chuyển ngữ cảnh hai tác vụ; đang chờ kết quả kiểm thử.
+MMU EL1, ánh xạ trang, ngắt GICv2, bộ định thời ARM và chuyển ngữ cảnh hai tác vụ đã vượt qua kiểm thử trên QEMU 256 và 512 MiB. Mỗi cấu hình có 120 lần ngắt và chuyển ngữ cảnh. Chưa hỗ trợ đa lõi, tiến trình người dùng hoặc thiết bị thật. [Kết quả kiểm thử](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47993377008).
