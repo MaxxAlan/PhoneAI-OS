@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-All tasks open. Hardware-first, then resource subsystem, then product.
+Foundation work is in progress. Hardware-first, then resource subsystem, then product.
 
 - [ ] H0 Research CPU/GPU/NPU/cache/interconnect/DRAM/PMIC/boot and drivers for each family; create per-SoC dossiers.
 - [ ] H1 Select documented edge board and unlockable smartphone candidate; verify recovery.
@@ -40,7 +40,9 @@ P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI r
 - [x] Write initial ARM64 boot, HAL policy, candidate dossiers and F01–F10 design baseline (documentation only).
 - [ ] Complete per-SKU hardware dossiers and review architecture decisions; H0 remains open.
 - [ ] Pin Rust/QEMU toolchain and build a minimal freestanding ARM64 ELF with serial diagnostics.
-- [ ] Run F01/F02 on QEMU, retain actual build/boot evidence before enabling more subsystems.
+- [x] Run initial F01/F02 smoke on QEMU (C/assembly baseline, commit 973c103, Actions run 47990613591).
+- [x] Implement Rust migration, EL1 BRK recovery, bounded DTB memory parser and physical page bitmap (commit 47f8253).
+- [ ] Verify new Rust build and F03–F05 scope on QEMU (Actions run 47991878032); expand negative cases before full acceptance.
 - [ ] Implement remaining F03–F10 gates incrementally.
 
 See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOOT.md), [porting matrix](docs/en/SOC_PORTING_MATRIX.md), [acceptance](docs/en/FOUNDATION_ACCEPTANCE.md).
@@ -48,9 +50,9 @@ See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOO
 ## Universal language subsystem
 
 - [x] Define extensible locale packs and independent UI/conversation/speech/input policy; add 22 draft starter packs and host tests.
-- [ ] Validate host tests and real ARM64 build/boot through CI.
+- [x] Validate seven initial host language-policy tests and C/assembly ARM64 smoke through CI (run 47990613591).
 - [ ] Integrate IANA/CLDR canonicalization, Unicode text shaping, fonts, RTL, input methods and accessibility.
 - [ ] Implement local language detection, per-profile adaptive preferences and native language pack installation.
 - [ ] Evaluate real AI/ASR/TTS/translation per locale; expand reviewed coverage without a fixed language cap.
 
-First boot prototype source and CI workflow added; all guest acceptance gates remain pending until evidence exists.
+First C/assembly boot smoke passed. New Rust revision has its own acceptance run; do not transfer the old result to new code.

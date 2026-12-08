@@ -1,6 +1,6 @@
 # F0 — Foundation 0.1 design baseline
 
-Status: initial specification and minimal boot prototype; boot evidence pending. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
+Status: initial specification, C/assembly boot smoke passed, Rust foundation implementation under validation. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
 
 ## Architecture decisions
 
@@ -15,7 +15,7 @@ Status: initial specification and minimal boot prototype; boot evidence pending.
 | ADR-007 | Original sources CC0; external components keep their own notices/licenses | Do not silently relicense imported code |
 | ADR-008 | Direct ELF for first QEMU boot; raw Image/firmware adapters later | Avoid mixing boot handoff contracts |
 
-Rust target proposed: aarch64-unknown-none-softfloat for early kernel until FP/SIMD enable and context management are explicit. Separate inference build profile may use hardware floating point only after ABI and context preservation tests. Pin Rust version, QEMU version/machine and build dependencies in implementation; not yet selected or installed. Source: https://doc.rust-lang.org/stable/rustc/platform-support/aarch64-unknown-none.html
+Rust target proposed: aarch64-unknown-none-softfloat for early kernel until FP/SIMD enable and context management are explicit. Separate inference build profile may use hardware floating point only after ABI and context preservation tests. Rust 1.85.1 and target aarch64-unknown-none-softfloat are pinned. QEMU and package versions are logged but not yet pinned. Source: https://doc.rust-lang.org/stable/rustc/platform-support/aarch64-unknown-none.html
 
 ## Planned workspace
 
@@ -43,4 +43,4 @@ URM v0 consumes allocator statistics, per-task CPU time, job queue and memory le
 
 Implement reproducible host toolchain and first ELF serial boot. Then progressively enable gates F01–F10 in [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md). The first implementation sprint starts only after the baseline is reviewed; hardware dossiers for non-QEMU devices remain partial.
 
-Implementation note: the first boot slice uses Clang/LLD with C and assembly because Rust is unavailable in the current development environment. Rust no_std remains the intended kernel-core direction, subject to toolchain availability. This temporary slice does not satisfy exception, memory or scheduler gates.
+Implementation note: the initial C/assembly slice passed boot smoke. The current Rust-first revision replaces it with Rust no_std, assembly entry/vectors and no external crates. Single-core EL1 only; physical memory discovery and allocation are bounded to one RAM region up to 512 MiB. MMU, SMP, interrupts and scheduler are still open. New validation is separate from the baseline.

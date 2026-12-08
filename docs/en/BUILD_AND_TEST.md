@@ -1,6 +1,6 @@
 # Build and acceptance
 
-An initial Makefile and CI workflow exist. The first QEMU-only prototype is C/assembly with Clang/LLD; it does not normalize EL, parse DTB beyond magic or implement a scheduler. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
+An initial Makefile and CI workflow exist. The initial C/assembly prototype passed QEMU smoke; the current version is Rust no_std plus AArch64 assembly. It accepts EL1 only, parses a bounded subset of DTB memory/reservations, implements a single-owner physical bitmap allocator, and has no MMU or scheduler. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
 
 | Gate | Evidence |
 |---|---|
@@ -38,3 +38,9 @@ P0–P2 use deterministic fixtures before production weights; P3–P4 require re
 See [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md) for F01–F10 and [ARM64_BOOT](ARM64_BOOT.md) for the proposed boot configuration. All remain NOT RUN. These gates do not require a trained LLM.
 
 Run `make`, `make test`, and `make boot` on a host with the required tools. The QEMU semihosting exit is test-only. Language host tests cover pack loading, lookup and preference policy, not real detection or multilingual model quality.
+
+## Rust foundation revision
+
+Install Rustup with access to the pinned toolchain and target, GNU Make, Python 3, QEMU ARM64 and binutils. `make test` runs Rust host unit tests and language tests. `make` builds the freestanding ELF; `make boot RAM=256` or `make boot RAM=512` runs the guest smoke. The current CI checks recovery from a controlled BRK, RAM size, reservation-safe allocation and freeing. A passing result does not imply arbitrary DTB support, EL2 normalization, full allocator concurrency, or real hardware support.
+
+Baseline evidence: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47990613591 (C/assembly smoke and seven language tests passed). Rust revision: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032 (validation pending at documentation time).

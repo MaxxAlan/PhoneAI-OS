@@ -20,3 +20,12 @@ Gates remain pending until build/guest evidence is recorded. No production AI ne
 Negative matrix: invalid ELF/boot info, malformed DTB, insufficient RAM, allocator exhaustion, unexpected IRQ, unknown capability, panic and timeout. Fail closed or recover according to documented invariant. Physical boards require separate recovery, boot, thermal/power and peripheral tests.
 
 Initial smoke implementation checks entry EL, DTB magic and serial completion only. This does not satisfy full DTB validation, EL normalization, exception, allocator or scheduling gates.
+
+## Evidence ledger
+
+| Revision | Evidence | Scope |
+|---|---|---|
+| 973c103 | [Actions run 47990613591](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47990613591) | F01/F02 initial C/assembly smoke passed; DTB magic and EL1 only; 7 language tests passed |
+| 47f8253 | [Actions run 47991878032](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032) | New Rust cross-build, controlled BRK, DTB memory/reservation parsing and page accounting; result pending at documentation time |
+
+The new kernel is not presumed to pass based on the previous revision. Full F03–F05 acceptance still requires additional negative cases and limits review. QEMU configurations are not physical hardware benchmarks.

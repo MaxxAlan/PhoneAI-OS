@@ -44,7 +44,7 @@ One shared ARM64 kernel, a portable hardware abstraction layer and board-specifi
 
 ## Project status
 
-**Pre-alpha: design and research.** The repository contains specifications and an initial freestanding boot prototype; boot acceptance is pending. No production model, kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
+**Pre-alpha: design and research.** The repository contains specifications and an initial freestanding boot prototype; the first C/assembly smoke boot passed on QEMU. The current Rust kernel revision is under validation. No production model, full kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
 
 The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. Acceptance gates remain pending until evidence is recorded.
 
@@ -65,7 +65,7 @@ The runtime is designed for extensible language packs and user-controlled adapti
 
 ## Build the first prototype
 
-On a development host with Clang, LLD, GNU Make, Python and QEMU ARM64: `make`, `make test`, `make boot`. The prototype targets QEMU virt only, not physical phones. CI records build and serial evidence.
+On a development host with Rustup (pinned Rust 1.85.1), GNU Make, Python and QEMU ARM64: `make`, `make test`, `make boot`. The prototype targets QEMU virt, single core, EL1, with the MMU off; it does not support physical phones. CI records build and serial evidence.
 
 ## Contribute
 
