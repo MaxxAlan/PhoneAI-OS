@@ -1,152 +1,43 @@
 # PhoneAI-OS
 
-\# Phone AI OS Project Roadmap
-
-
-
-\## 1. Giai đoạn 0: Chuẩn bị
-
-1\. \*\*Chọn thiết bị / SoC\*\*
-
-&nbsp;  - Chọn SoC có tài liệu mở hoặc mainline Linux support (Rockchip, Allwinner, PinePhone).
-
-&nbsp;  - Nếu dùng điện thoại thương mại (Samsung, Nubia, Meizu), phải unlock bootloader + root.
-
-2\. \*\*Xác định mục tiêu AI\*\*
-
-&nbsp;  - Detection / generative / realtime.
-
-&nbsp;  - Quy mô model: Tiny / quantized.
-
-3\. \*\*Chuẩn bị toolchain\*\*
-
-&nbsp;  - Cross-compiler ARM64: GCC / Clang.
-
-&nbsp;  - Buildroot / Yocto nếu muốn Linux minimal.
-
-
-
-\## 2. Giai đoạn 1: Kernel cơ bản
-
-1\. \*\*Bootloader \& startup\*\*
-
-&nbsp;  - Bootloader minimal, init RAM, CPU, basic I/O.
-
-2\. \*\*Kernel ARM64\*\*
-
-&nbsp;  - Scheduler: SCHED\_FIFO, realtime priority cho AI.
-
-&nbsp;  - Memory management: paging, heap management, cache management.
-
-3\. \*\*Driver cơ bản\*\*
-
-&nbsp;  - UART, GPIO, storage, touchscreen.
-
-&nbsp;  - GPU / NPU: tích hợp nếu driver open-source; fallback CPU nếu vendor closed.
-
-
-
-\## 3. Giai đoạn 2: User-space OS
-
-1\. \*\*System services\*\*
-
-&nbsp;  - Scheduler agent, I/O manager.
-
-2\. \*\*Language support\*\*
-
-&nbsp;  - Unicode / font engine cho English + Vietnamese.
-
-3\. \*\*Package / app system\*\*
-
-&nbsp;  - Hệ thống chạy AI daemon, logging, update model.
-
-
-
-\## 4. Giai đoạn 3: AI local
-
-1\. \*\*Chọn model\*\*
-
-&nbsp;  - Detection: YOLOv8 Nano / MobileNet SSD / EfficientDet Lite.
-
-&nbsp;  - Generative: Tiny Stable Diffusion, quantized.
-
-2\. \*\*AI runtime\*\*
-
-&nbsp;  - TensorFlow Lite, ONNX Mobile, hoặc custom inference engine.
-
-&nbsp;  - Delegate CPU/GPU/NPU nếu driver hỗ trợ.
-
-3\. \*\*Pipeline\*\*
-
-&nbsp;  - Camera input → preprocess → inference → post-process → log / output.
-
-&nbsp;  - Optimize latency: batch nhỏ, multithreading, memory reuse.
-
-
-
-\## 5. Giai đoạn 4: Tối ưu hệ thống
-
-1\. \*\*Resource management\*\*
-
-&nbsp;  - Scheduler: ưu tiên AI.
-
-&nbsp;  - Memory: reclaim unused memory.
-
-&nbsp;  - I/O throttling.
-
-2\. \*\*Learning \& self-optimization\*\*
-
-&nbsp;  - Tiny RL agent: reward = latency thấp + battery tiết kiệm + FPS cao.
-
-&nbsp;  - Học online, dữ liệu local.
-
-
-
-\## 6. Giai đoạn 5: UI / UX
-
-1\. \*\*Minimal GUI / CLI\*\*
-
-&nbsp;  - Menu, logs, status AI, chọn ngôn ngữ (EN/VI).
-
-2\. \*\*User feedback\*\*
-
-&nbsp;  - Cho phép user approve/reject hành vi AI.
-
-
-
-\## 7. Giai đoạn 6: Testing \& Production
-
-1\. \*\*Hardware testing\*\*
-
-&nbsp;  - Stress test CPU, RAM, camera, storage.
-
-&nbsp;  - Fallback CPU-only nếu GPU/NPU vendor closed.
-
-2\. \*\*AI validation\*\*
-
-&nbsp;  - Accuracy, latency, FPS.
-
-3\. \*\*Deployment\*\*
-
-&nbsp;  - Flash OS + AI daemon, build OTA updates.
-
-&nbsp;  - Cân nhắc dual-boot với Android nếu cần driver vendor.
-
-
-
-\## 8. Sơ đồ pipeline (textual)
-
+**A bare-metal, AI-specialized mobile operating system for ARM64 and edge devices.**
+
+PhoneAI-OS là hệ điều hành độc lập với LLM chuyên dụng tích hợp trực tiếp vào kernel, không Linux/Android runtime. Giao diện native cảm ứng tối giản, lấy cảm hứng từ iOS 17. NGU-cli là tham chiếu cho lớp tương tác AI, không phải giao diện sản phẩm.
+
+**Trạng thái: Pre-alpha — nghiên cứu và đặc tả.** Chưa có kernel, GUI, model riêng, driver hoặc thiết bị được xác nhận. Ưu tiên nghiên cứu SoC và xây nền quản lý tài nguyên trước.
+
+## Architecture
+```mermaid
+flowchart TD
+  UI["Native UI"] --> NGU["Native AI interaction"]
+  NGU --> AI["In-kernel PhoneAI LLM"]
+  NGU --> P["Capability broker / OS services"]
+  UI --> G["Compositor / NTC"]
+  AI --> R["Unified Resource Manager"]
+  G --> R
+  P --> R
+  R --> K["ARM64 kernel / HAL"]
+  K --> B["SoC-specific BSP"]
+  B --> H["CPU / GPU / NPU / RAM / peripherals"]
 ```
 
-Bootloader -> Kernel ARM64 -> System Services -> User-space / OS Interface -> AI Pipeline -> Self-Optimization Loop -> Storage \& Output
+Một kernel core, HAL chuẩn hóa, BSP theo SoC/board. Không giả định mọi chip có thể boot cùng binary hoặc dùng chung driver. CPU baseline trước, GPU/NPU theo khả năng được kiểm chứng. CLI chỉ dùng bring-up/debug/recovery.
 
-```
+## Documentation
 
-\- GPU/NPU: dùng nếu driver mở.
+- [Mục lục](docs/README.md)
+- [Nghiên cứu SoC](docs/SOC_RESEARCH.md)
+- [HAL, BSP và driver](docs/HARDWARE_ABSTRACTION.md)
+- [Resource Manager](docs/RESOURCE_MANAGER.md)
+- [Kiến trúc OS](docs/ARCHITECTURE.md)
+- [Kernel AI](docs/KERNEL_AI.md)
+- [NGU interaction](docs/NGU_INTEGRATION.md)
+- [PhoneAI LLM](docs/PHONEAI_MODEL.md)
+- [Adaptive AI](docs/ADAPTIVE_AI.md)
+- [Native UI](docs/UI_DESIGN.md)
+- [NTC graphics](docs/GRAPHICS_NTC.md)
+- [Security](docs/SECURITY.md)
+- [Build and acceptance](docs/BUILD_AND_TEST.md)
+- [Roadmap](TASK.md)
 
-\- Memory/RAM: tối ưu batch và model size.
-
-\- AI agent: headless, tự học từ dữ liệu local.
-
-\- User interaction: trạng thái, feedback, bật/tắt AI.
-
+Nền nghiên cứu: embodiOS (Apache-2.0) revision caad4c870a19d59915b452be0587c7d89a2f49d6; NVIDIA RTXNTC; NGU-cli. Chưa tích hợp code upstream. Host Linux có thể dùng cross-compile, không phải guest runtime. Chưa có lệnh build/flash PhoneAI-OS; không flash điện thoại khi chưa có recovery. License riêng của dự án chưa được chọn.

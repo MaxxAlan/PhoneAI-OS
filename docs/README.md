@@ -1,0 +1,3 @@
+# Documentation index
+
+Đặc tả thiết kế; Planned không đồng nghĩa Implemented hoặc Verified. Bắt đầu bằng [SOC_RESEARCH](SOC_RESEARCH.md), [HARDWARE_ABSTRACTION](HARDWARE_ABSTRACTION.md), [RESOURCE_MANAGER](RESOURCE_MANAGER.md), sau đó [ARCHITECTURE](ARCHITECTURE.md), [KERNEL_AI](KERNEL_AI.md), [NGU_INTEGRATION](NGU_INTEGRATION.md), [PHONEAI_MODEL](PHONEAI_MODEL.md), [ADAPTIVE_AI](ADAPTIVE_AI.md), [UI_DESIGN](UI_DESIGN.md), [GRAPHICS_NTC](GRAPHICS_NTC.md), [SECURITY](SECURITY.md), [BUILD_AND_TEST](BUILD_AND_TEST.md). Thực hiện theo [TASK.md](../TASK.md). Không có game metaphor hoặc CLI product.

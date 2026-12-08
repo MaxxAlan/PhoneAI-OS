@@ -1,0 +1,18 @@
+# Build and acceptance
+
+No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
+
+| Gate | Evidence |
+|---|---|
+| H0 | Per-SoC dossier, unknowns, board choice and recovery plan |
+| K0 | ARM64 ELF build, source/toolchain/model hashes |
+| K1 | QEMU boot, real embedded LLM output, scalar/NEON parity |
+| R0 | URM allocation/pressure/QoS/timeout mock and QEMU tests |
+| G0 | Native framebuffer/touch/compositor, frame deadlines under AI |
+| N0 | Native NGU typed tools, consent, task restart |
+| M0 | PhoneAI checkpoint evaluation and quantized kernel inference |
+| H1 | Real board boot, drivers, thermals, power, recovery |
+| G1 | NTC/fallback quality and memory tests |
+| H2 | Smartphone port, full device acceptance |
+
+All gates NOT RUN. QEMU is not proof of physical mobile performance. Record logs, hashes, commands, configurations and pass/fail/blocked. Define resource/performance thresholds per board before evaluation.

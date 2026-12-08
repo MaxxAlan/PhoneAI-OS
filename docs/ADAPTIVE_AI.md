@@ -1,0 +1,3 @@
+# Adaptive AI
+
+Factory state: frozen PhoneAI model, empty personal memory, minimal permissions. Optional onboarding preferences. Adaptation layers: session context; explicit corrections/preferences; consented local retrieval with provenance/expiry; bounded routing/resource tuning; optional personalized adapters only after validation. No silent collection or training on private inputs. User can inspect/edit/delete/reset memory. Candidate adapter requires held-out personal/general evaluation, safety/resource non-regression, approval and rollback. Do not change hardware limits or permissions via learning. On-device training not implemented; first release uses memory-based adaptation.
