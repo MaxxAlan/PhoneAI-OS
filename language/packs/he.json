@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "he",
+  "direction": "rtl",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "הגדרות",
+    "ui.ready": "מוכן",
+    "ui.pause": "השהיה",
+    "ui.language": "שפה"
+  }
+}

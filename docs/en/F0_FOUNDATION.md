@@ -1,6 +1,6 @@
 # F0 — Foundation 0.1 design baseline
 
-Status: initial specification, no implementation or boot evidence. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
+Status: initial specification and minimal boot prototype; boot evidence pending. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
 
 ## Architecture decisions
 
@@ -42,3 +42,5 @@ URM v0 consumes allocator statistics, per-task CPU time, job queue and memory le
 ## Next work
 
 Implement reproducible host toolchain and first ELF serial boot. Then progressively enable gates F01–F10 in [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md). The first implementation sprint starts only after the baseline is reviewed; hardware dossiers for non-QEMU devices remain partial.
+
+Implementation note: the first boot slice uses Clang/LLD with C and assembly because Rust is unavailable in the current development environment. Rust no_std remains the intended kernel-core direction, subject to toolchain availability. This temporary slice does not satisfy exception, memory or scheduler gates.

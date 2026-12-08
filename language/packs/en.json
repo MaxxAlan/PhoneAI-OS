@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "en",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "Settings",
+    "ui.ready": "Ready",
+    "ui.pause": "Pause",
+    "ui.language": "Language"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "fa",
+  "direction": "rtl",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "تنظیمات",
+    "ui.ready": "آماده",
+    "ui.pause": "مکث",
+    "ui.language": "زبان"
+  }
+}

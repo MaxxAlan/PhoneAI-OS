@@ -34,3 +34,7 @@ Bản tiếng Anh là đặc tả chuẩn. Các tài liệu dưới đây chưa 
 - [Lộ trình triển khai](../../TASK.md)
 
 Các đặc tả chưa đồng nghĩa tính năng đã triển khai hoặc kiểm chứng.
+
+## Hệ thống ngôn ngữ
+
+- [Ngôn ngữ phổ quát và bản địa hóa thích nghi](LANGUAGE.md)

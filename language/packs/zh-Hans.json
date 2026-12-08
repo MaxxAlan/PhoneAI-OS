@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "zh-Hans",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "设置",
+    "ui.ready": "就绪",
+    "ui.pause": "暂停",
+    "ui.language": "语言"
+  }
+}

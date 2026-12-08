@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "bn",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "সেটিংস",
+    "ui.ready": "প্রস্তুত",
+    "ui.pause": "বিরতি",
+    "ui.language": "ভাষা"
+  }
+}

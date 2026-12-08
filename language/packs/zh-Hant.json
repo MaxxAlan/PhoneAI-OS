@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "zh-Hant",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "設定",
+    "ui.ready": "就緒",
+    "ui.pause": "暫停",
+    "ui.language": "語言"
+  }
+}

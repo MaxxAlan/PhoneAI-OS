@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "id",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "Pengaturan",
+    "ui.ready": "Siap",
+    "ui.pause": "Jeda",
+    "ui.language": "Bahasa"
+  }
+}

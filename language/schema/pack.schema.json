@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tag",
+    "direction",
+    "status",
+    "messages"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "direction": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "reviewed",
+        "tested"
+      ]
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ui.settings",
+        "ui.ready",
+        "ui.pause",
+        "ui.language"
+      ],
+      "properties": {
+        "ui.settings": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ui.ready": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ui.pause": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ui.language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    }
+  }
+}

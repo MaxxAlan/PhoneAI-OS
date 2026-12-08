@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "ar",
+  "direction": "rtl",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "الإعدادات",
+    "ui.ready": "جاهز",
+    "ui.pause": "إيقاف مؤقت",
+    "ui.language": "اللغة"
+  }
+}

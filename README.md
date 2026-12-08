@@ -44,9 +44,9 @@ One shared ARM64 kernel, a portable hardware abstraction layer and board-specifi
 
 ## Project status
 
-**Pre-alpha: design and research.** The repository contains specifications, not a bootable operating system. No production model, kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
+**Pre-alpha: design and research.** The repository contains specifications and an initial freestanding boot prototype; boot acceptance is pending. No production model, kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
 
-The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. All acceptance gates are currently untested.
+The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. Acceptance gates remain pending until evidence is recorded.
 
 | Area | Documentation |
 | --- | --- |
@@ -57,7 +57,15 @@ The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QE
 | Experience | [Native UI](docs/en/UI_DESIGN.md) · [Neural texture compression](docs/en/GRAPHICS_NTC.md) |
 | Engineering | [Security](docs/en/SECURITY.md) · [Implementation strategy](docs/en/IMPLEMENTATION_STRATEGY.md) · [Build and test](docs/en/BUILD_AND_TEST.md) · [Foundation acceptance](docs/en/FOUNDATION_ACCEPTANCE.md) |
 
-[Documentation index](docs/en/README.md) · [Roadmap](TASK.md) · [Localization](docs/README.md)
+[Documentation index](docs/en/README.md) · [Roadmap](TASK.md) · [Localization](docs/README.md) · [Runtime language packs](language/README.md)
+
+## Universal language support
+
+The runtime is designed for extensible language packs and user-controlled adaptive language selection, independently of documentation locales. Initial draft UI resources cover 22 language/script tags and four messages; full UI, speech, input and AI coverage remain unverified. See [language subsystem](language/README.md).
+
+## Build the first prototype
+
+On a development host with Clang, LLD, GNU Make, Python and QEMU ARM64: `make`, `make test`, `make boot`. The prototype targets QEMU virt only, not physical phones. CI records build and serial evidence.
 
 ## Contribute
 

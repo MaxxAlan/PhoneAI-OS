@@ -42,3 +42,8 @@ English is the canonical engineering language. All documents describe planned fu
 - [foundation acceptance](FOUNDATION_ACCEPTANCE.md)
 
 [Implementation roadmap](../../TASK.md) · [Localization policy](../README.md)
+
+## Language subsystem
+
+- [Universal language and adaptive localization](LANGUAGE.md)
+- [Starter language packs](../../language/README.md)

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "tr",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "Ayarlar",
+    "ui.ready": "Hazır",
+    "ui.pause": "Duraklat",
+    "ui.language": "Dil"
+  }
+}

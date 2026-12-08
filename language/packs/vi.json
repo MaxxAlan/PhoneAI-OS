@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "vi",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "Cài đặt",
+    "ui.ready": "Sẵn sàng",
+    "ui.pause": "Tạm dừng",
+    "ui.language": "Ngôn ngữ"
+  }
+}

@@ -1,0 +1,42 @@
+name: Foundation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install host toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld qemu-system-arm binutils
+          clang --version
+          ld.lld --version
+          qemu-system-aarch64 --version
+      - name: Language policy tests
+        run: make test
+      - name: Cross-build
+        run: |
+          make
+          readelf -h -l build/phoneai.elf | tee build/elf.txt
+          grep -q AArch64 build/elf.txt
+          if grep -q INTERP build/elf.txt; then exit 1; fi
+          sha256sum build/phoneai.elf | tee build/sha256.txt
+      - name: QEMU smoke
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 30s make boot 2>&1 | tee build/boot.log
+          grep -q '^PHONEAI_BOOT_OK' build/boot.log
+          grep -q '^DTB_MAGIC_OK' build/boot.log
+          if grep -q 'BOOT_FAIL\|PANIC' build/boot.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-evidence
+          path: build/

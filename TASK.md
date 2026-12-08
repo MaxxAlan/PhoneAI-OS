@@ -44,3 +44,13 @@ P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI r
 - [ ] Implement remaining F03–F10 gates incrementally.
 
 See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOOT.md), [porting matrix](docs/en/SOC_PORTING_MATRIX.md), [acceptance](docs/en/FOUNDATION_ACCEPTANCE.md).
+
+## Universal language subsystem
+
+- [x] Define extensible locale packs and independent UI/conversation/speech/input policy; add 22 draft starter packs and host tests.
+- [ ] Validate host tests and real ARM64 build/boot through CI.
+- [ ] Integrate IANA/CLDR canonicalization, Unicode text shaping, fonts, RTL, input methods and accessibility.
+- [ ] Implement local language detection, per-profile adaptive preferences and native language pack installation.
+- [ ] Evaluate real AI/ASR/TTS/translation per locale; expand reviewed coverage without a fixed language cap.
+
+First boot prototype source and CI workflow added; all guest acceptance gates remain pending until evidence exists.

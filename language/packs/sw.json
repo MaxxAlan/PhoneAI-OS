@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "sw",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "Mipangilio",
+    "ui.ready": "Tayari",
+    "ui.pause": "Sitisha",
+    "ui.language": "Lugha"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "ko",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "설정",
+    "ui.ready": "준비 완료",
+    "ui.pause": "일시 정지",
+    "ui.language": "언어"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "tag": "th",
+  "direction": "ltr",
+  "status": "draft",
+  "messages": {
+    "ui.settings": "การตั้งค่า",
+    "ui.ready": "พร้อม",
+    "ui.pause": "หยุดชั่วคราว",
+    "ui.language": "ภาษา"
+  }
+}

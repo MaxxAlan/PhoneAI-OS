@@ -43,7 +43,7 @@ Một nhân ARM64 dùng chung, lớp trừu tượng phần cứng và gói hỗ
 
 ## Trạng thái
 
-**Tiền alpha: thiết kế và nghiên cứu.** Kho mã hiện chứa đặc tả, chưa có hệ điều hành khởi động được. Chưa nghiệm thu nhân, trình điều khiển, giao diện, model sản phẩm hay thiết bị thật. Phát triển hệ điều hành không cần chờ huấn luyện model.
+**Tiền alpha: thiết kế và nghiên cứu.** Kho mã hiện chứa đặc tả và nguyên mẫu khởi động độc lập đầu tiên, chưa nghiệm thu boot. Chưa nghiệm thu nhân, trình điều khiển, giao diện, model sản phẩm hay thiết bị thật. Phát triển hệ điều hành không cần chờ huấn luyện model.
 
 Mốc đầu tiên là Foundation 0.1: nhân ARM64 độc lập khởi động trên QEMU, có phát hiện bộ nhớ, cấp phát, xử lý ngoại lệ, ngắt, lập lịch và thống kê tài nguyên. Chưa chạy các cổng nghiệm thu.
 
@@ -54,6 +54,10 @@ Mốc đầu tiên là Foundation 0.1: nhân ARM64 độc lập khởi động t
 - [Học tập và sáng tạo](docs/vi/HUMAN_DEVELOPMENT.md)
 - [Tài liệu kỹ thuật chuẩn (tiếng Anh)](docs/en/README.md)
 - [Lộ trình triển khai (tiếng Anh)](TASK.md)
+
+## Hỗ trợ ngôn ngữ
+
+Hệ điều hành hướng tới mọi ngôn ngữ thông qua gói mở rộng và cơ chế thích nghi do người dùng kiểm soát. Hiện có 22 mã ngôn ngữ/chữ viết với bốn thông điệp giao diện mẫu; chưa nghiệm thu đầy đủ giao diện, giọng nói, bộ gõ và AI. Xem [đặc tả ngôn ngữ](docs/vi/LANGUAGE.md).
 
 ## Đóng góp
 

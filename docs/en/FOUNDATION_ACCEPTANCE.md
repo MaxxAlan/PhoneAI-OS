@@ -1,6 +1,6 @@
 # Foundation 0.1 acceptance contract
 
-All gates NOT RUN. No production AI needed. Initial target QEMU virt single core; SMP and physical mobile tests separate. The following thresholds are initial engineering targets selected for CI, not observed results.
+Gates remain pending until build/guest evidence is recorded. No production AI needed. Initial target QEMU virt single core; SMP and physical mobile tests separate. The following thresholds are initial engineering targets selected for CI, not observed results.
 
 | Gate | Required evidence | Pass condition |
 |---|---|---|
@@ -18,3 +18,5 @@ All gates NOT RUN. No production AI needed. Initial target QEMU virt single core
 30s is a preliminary smoke timeout, not boot latency claim. Record toolchain version, machine version, source revision, CPU, RAM, command line, exit status and guest log. F01/F02 first, then F03/F04/F05, F06/F07, F08/F09 and F10. Model-independent gates must pass without weight files. A fake banner or host-only test cannot pass guest gate.
 
 Negative matrix: invalid ELF/boot info, malformed DTB, insufficient RAM, allocator exhaustion, unexpected IRQ, unknown capability, panic and timeout. Fail closed or recover according to documented invariant. Physical boards require separate recovery, boot, thermal/power and peripheral tests.
+
+Initial smoke implementation checks entry EL, DTB magic and serial completion only. This does not satisfy full DTB validation, EL normalization, exception, allocator or scheduling gates.

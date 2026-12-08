@@ -1,6 +1,6 @@
 # Build and acceptance
 
-No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
+An initial Makefile and CI workflow exist. The first QEMU-only prototype is C/assembly with Clang/LLD; it does not normalize EL, parse DTB beyond magic or implement a scheduler. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
 
 | Gate | Evidence |
 |---|---|
@@ -17,7 +17,7 @@ No build scripts yet. Host Linux may provide cross-toolchain and QEMU; guest rem
 | G1 | NTC/fallback quality and memory tests |
 | H2 | Smartphone port, full device acceptance |
 
-All gates NOT RUN. QEMU is not proof of physical mobile performance. Record logs, hashes, commands, configurations and pass/fail/blocked. Define resource/performance thresholds per board before evaluation.
+Production gates remain pending; see CI evidence for individual foundation smoke results. QEMU is not proof of physical mobile performance. Record logs, hashes, commands, configurations and pass/fail/blocked. Define resource/performance thresholds per board before evaluation.
 
 Model-independent gates K0/R0/G0/N0 may proceed with no production checkpoint. K1 may use a clearly labeled inference fixture. M0–M2 require compatible real model artifacts for production acceptance; simulated results never satisfy these gates.
 
@@ -36,3 +36,5 @@ P0–P2 use deterministic fixtures before production weights; P3–P4 require re
 ## Foundation 0.1
 
 See [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md) for F01–F10 and [ARM64_BOOT](ARM64_BOOT.md) for the proposed boot configuration. All remain NOT RUN. These gates do not require a trained LLM.
+
+Run `make`, `make test`, and `make boot` on a host with the required tools. The QEMU semihosting exit is test-only. Language host tests cover pack loading, lookup and preference policy, not real detection or multilingual model quality.
