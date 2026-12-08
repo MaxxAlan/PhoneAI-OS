@@ -87,3 +87,5 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Define a reusable development image and offline QEMU launcher, with hash-checked image import/export.
 - [x] Run cloud preflight; Clang, readelf and Python present; Rust, Cargo, QEMU, Docker and Podman absent. Exit 2 (BLOCKED).
 - [ ] Provision the image on an accessible execution host; run both guest RAM profiles offline. No physical hardware purchase is a prerequisite for Foundation.
+
+- [x] Add restricted-host ARM64 context instruction lab; compile the hash-verified source and verify 120 modeled context switches, one sync frame and two negative mutations. This is not full guest acceptance.
