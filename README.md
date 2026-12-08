@@ -60,4 +60,22 @@ Một kernel core, HAL chuẩn hóa và BSP riêng từng SoC/board. Core là đ
 - [Implementation strategy](docs/IMPLEMENTATION_STRATEGY.md)
 - [Roadmap](TASK.md)
 
-Tham khảo kỹ thuật phần cứng/inference: embodiOS (Apache-2.0), NVIDIA RTXNTC. Không nhập code hoặc trọng số ở giai đoạn đặc tả. Host Linux có thể dùng cross-compile, không phải guest runtime. Chưa có lệnh build/flash PhoneAI-OS. Không flash điện thoại khi chưa có recovery. License riêng của dự án chưa được chọn.
+Tham khảo kỹ thuật phần cứng/inference: embodiOS (Apache-2.0), NVIDIA RTXNTC. Không nhập code hoặc trọng số ở giai đoạn đặc tả. Host Linux có thể dùng cross-compile, không phải guest runtime. Chưa có lệnh build/flash PhoneAI-OS. Không flash điện thoại khi chưa có recovery.
+
+## Dành cho tương lai — For the future
+
+> PhoneAI-OS không được xây dựng để độc quyền tri thức hay công nghệ, mà để góp phần mở rộng cơ hội phát triển của mỗi con người.
+>
+> Hiện tại dự án còn thiếu kinh phí, tài nguyên tính toán, thiết bị thử nghiệm và nhân lực. Tầm nhìn vẫn là xây dựng một hệ điều hành AI cá nhân dành cho mọi người.
+>
+> Nếu chưa thể hoàn thành hôm nay, hy vọng những người đến sau có thể tiếp tục phát triển nó.
+
+Mọi đóng góp tự nguyện về nghiên cứu, kiến trúc, mã nguồn, kiểm thử, tài nguyên tính toán và phần cứng đều được trân trọng. Không có cam kết về tiến độ hoặc nguồn tài trợ chưa được xác nhận.
+
+## Bản quyền — No rights reserved
+
+Nội dung nguyên gốc thuộc quyền sở hữu của dự án trong kho này được hiến tặng cho phạm vi công cộng theo [CC0 1.0 Universal](LICENSE), trong phạm vi pháp luật cho phép. Mọi người có thể sử dụng, sao chép, sửa đổi, phát triển và phân phối lại, kể cả vì mục đích thương mại, không cần xin phép hay bắt buộc ghi công theo CC0.
+
+CC0 không loại bỏ quyền sở hữu của bên thứ ba, không cấp quyền sáng chế hoặc nhãn hiệu. Mã nguồn, model, dữ liệu, firmware và tài sản của bên thứ ba (nếu được tích hợp về sau) vẫn tuân theo điều khoản gốc; các thành phần có điều khoản riêng phải được ghi rõ. Dự án được cung cấp AS IS, không bảo hành.
+
+**For everyone. For the future.**
