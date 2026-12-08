@@ -53,3 +53,5 @@ English is the canonical engineering language. All documents describe planned fu
 - [MMU, timer and preemptive scheduler](KERNEL_EXECUTION.md)
 
 - [Task policy, IPC and resource leases](TASK_RESOURCE.md)
+
+- [Virtual development lab](VIRTUAL_LAB.md)

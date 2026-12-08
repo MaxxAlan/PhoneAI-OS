@@ -81,3 +81,9 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Cloud host: verify the assembly and 24 language source/data files against Git blob IDs, compile AArch64 assembly and run seven language tests.
 - [ ] Provision pinned Rust 1.85.1, aarch64-unknown-none-softfloat target and QEMU on a network-independent cloud host; current cloud lacks these and cannot resolve GitHub.
 - [ ] Run full offline guest acceptance; record logs before marking subsequent kernel changes verified.
+
+## Virtual-only development infrastructure
+
+- [x] Define a reusable development image and offline QEMU launcher, with hash-checked image import/export.
+- [x] Run cloud preflight; Clang, readelf and Python present; Rust, Cargo, QEMU, Docker and Podman absent. Exit 2 (BLOCKED).
+- [ ] Provision the image on an accessible execution host; run both guest RAM profiles offline. No physical hardware purchase is a prerequisite for Foundation.

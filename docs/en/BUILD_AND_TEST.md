@@ -1,6 +1,6 @@
 # Build and acceptance
 
-An initial Makefile and CI workflow exist. The initial C/assembly prototype passed QEMU smoke; the current version is Rust no_std plus AArch64 assembly. It accepts EL1 only, parses a bounded subset of DTB memory/reservations, implements a single-owner physical bitmap allocator, and has no MMU or scheduler. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
+An initial Makefile and CI workflow exist. The initial C/assembly prototype passed QEMU smoke; the current version is Rust no_std plus AArch64 assembly. It accepts EL1 only, parses a bounded subset of DTB memory/reservations, implements a single-owner physical bitmap allocator, and implements initial EL1 MMU, GICv2 timer preemption and bounded IPC. Host Linux may provide cross-toolchain and QEMU; guest remains freestanding ARM64. Evaluate embodiOS at pinned revision, retain license, validate toolchain and model hashes, create reproducible build and offline boot gate. No flashing until recovery proven.
 
 | Gate | Evidence |
 |---|---|
@@ -35,7 +35,7 @@ P0–P2 use deterministic fixtures before production weights; P3–P4 require re
 
 ## Foundation 0.1
 
-See [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md) for F01–F10 and [ARM64_BOOT](ARM64_BOOT.md) for the proposed boot configuration. All remain NOT RUN. These gates do not require a trained LLM.
+See [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md) for F01–F10 and [ARM64_BOOT](ARM64_BOOT.md) for the proposed boot configuration. See the evidence ledger for revision-specific results. These gates do not require a trained LLM.
 
 Run `make`, `make test`, and `make boot` on a host with the required tools. The QEMU semihosting exit is test-only. Language host tests cover pack loading, lookup and preference policy, not real detection or multilingual model quality.
 
@@ -56,3 +56,7 @@ The current execution sprint adds EL1 MMU, alias mapping/protection faults and a
 ## Offline development (Actions quota constrained)
 
 Run `bash tools/offline-check.sh --host-only` for language tests and optional ARM64 assembly compilation. Run `bash tools/offline-check.sh --full` for locked offline Rust host tests, freestanding cross-build, ELF checks and both guest RAM profiles. Exit codes: 0 for requested scope passed, 1 for failure, 2 for blocked prerequisites. Host-only is never a full kernel pass. Logs are stored in `build/offline/`. Full mode requires preinstalled Rust 1.85.1, the aarch64-unknown-none-softfloat target, QEMU ARM64, binutils, Python and coreutils. The runner does not install or download packages. GitHub Actions is now manual-only; no automatic push/PR runs. See [offline evidence](OFFLINE_VALIDATION.md).
+
+## Virtual-only development
+
+See [virtual lab](VIRTUAL_LAB.md). Software-emulated ARM64 is the required Foundation target; no physical phone, ARM server, GPU or KVM is required. The development image recipe is available but has not been built in the current restricted cloud host.
