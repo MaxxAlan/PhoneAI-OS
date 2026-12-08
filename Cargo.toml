@@ -1,0 +1,21 @@
+[package]
+name = "phoneai-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "CC0-1.0"
+publish = false
+
+[lib]
+path = "kernel/lib.rs"
+
+[[bin]]
+name = "phoneai"
+path = "kernel/main.rs"
+test = false
+bench = false
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
+codegen-units = 1

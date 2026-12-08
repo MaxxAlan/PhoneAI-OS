@@ -8,17 +8,17 @@ permissions:
 jobs:
   foundation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Install host toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld qemu-system-arm binutils
-          clang --version
-          ld.lld --version
+          sudo apt-get install -y qemu-system-arm binutils
+          rustup show
+          rustc --version
           qemu-system-aarch64 --version
-      - name: Language policy tests
+      - name: Host tests
         run: make test
       - name: Cross-build
         run: |
@@ -27,14 +27,20 @@ jobs:
           grep -q AArch64 build/elf.txt
           if grep -q INTERP build/elf.txt; then exit 1; fi
           sha256sum build/phoneai.elf | tee build/sha256.txt
-      - name: QEMU smoke
+      - name: QEMU memory and exception acceptance
         shell: bash
         run: |
-          set -o pipefail
-          timeout 30s make boot 2>&1 | tee build/boot.log
-          grep -q '^PHONEAI_BOOT_OK' build/boot.log
-          grep -q '^DTB_MAGIC_OK' build/boot.log
-          if grep -q 'BOOT_FAIL\|PANIC' build/boot.log; then exit 1; fi
+          set -euo pipefail
+          for ram in 256 512; do
+            timeout 30s make boot RAM=$ram 2>&1 | tee build/boot-$ram.log
+            grep -q '^PHONEAI_BOOT_OK' build/boot-$ram.log
+            grep -q '^ENTRY_EL=1' build/boot-$ram.log
+            grep -q '^EXCEPTION_RECOVERY_OK' build/boot-$ram.log
+            grep -q '^DTB_VALIDATED' build/boot-$ram.log
+            grep -q "^RAM_BYTES=$((ram * 1024 * 1024))" build/boot-$ram.log
+            grep -q '^ALLOCATOR_OK' build/boot-$ram.log
+            if grep -q 'BOOT_FAIL\|PANIC' build/boot-$ram.log; then exit 1; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
