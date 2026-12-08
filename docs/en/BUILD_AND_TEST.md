@@ -43,4 +43,6 @@ Run `make`, `make test`, and `make boot` on a host with the required tools. The 
 
 Install Rustup with access to the pinned toolchain and target, GNU Make, Python 3, QEMU ARM64 and binutils. `make test` runs Rust host unit tests and language tests. `make` builds the freestanding ELF; `make boot RAM=256` or `make boot RAM=512` runs the guest smoke. The current CI checks recovery from a controlled BRK, RAM size, reservation-safe allocation and freeing. A passing result does not imply arbitrary DTB support, EL2 normalization, full allocator concurrency, or real hardware support.
 
-Baseline evidence: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47990613591 (C/assembly smoke and seven language tests passed). Rust revision: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032 (validation pending at documentation time).
+Baseline evidence: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47990613591 (C/assembly smoke and seven language tests passed). Rust revision: https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032 (completed successfully; 5 Rust host tests, 7 language host tests, 256/512 MiB QEMU smoke).
+
+Guest evidence: 256 MiB: 65,250 free pages, 286 reserved; 512 MiB: 130,786 free pages, 286 reserved. Both reported EL1, EXCEPTION_RECOVERY_OK, DTB_VALIDATED, ALLOCATOR_OK and PHONEAI_BOOT_OK. The guest exhaustion check uses a two-page fixture; no full physical-pool stress, MMU, interrupt scheduling or real device acceptance yet.

@@ -1,6 +1,6 @@
 # F0 — Foundation 0.1 design baseline
 
-Status: initial specification, C/assembly boot smoke passed, Rust foundation implementation under validation. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
+Status: initial specification, C/assembly boot smoke passed, Rust foundation scoped smoke passed on QEMU at 256 and 512 MiB. Decisions selected by technical lead for the first low-cost milestone; subject to review. Hardware-first, no dependency on trained AI, no Linux or Android guest.
 
 ## Architecture decisions
 
@@ -43,4 +43,4 @@ URM v0 consumes allocator statistics, per-task CPU time, job queue and memory le
 
 Implement reproducible host toolchain and first ELF serial boot. Then progressively enable gates F01–F10 in [FOUNDATION_ACCEPTANCE](FOUNDATION_ACCEPTANCE.md). The first implementation sprint starts only after the baseline is reviewed; hardware dossiers for non-QEMU devices remain partial.
 
-Implementation note: the initial C/assembly slice passed boot smoke. The current Rust-first revision replaces it with Rust no_std, assembly entry/vectors and no external crates. Single-core EL1 only; physical memory discovery and allocation are bounded to one RAM region up to 512 MiB. MMU, SMP, interrupts and scheduler are still open. New validation is separate from the baseline.
+Implementation note: the initial C/assembly slice passed boot smoke. The current Rust-first revision replaces it with Rust no_std, assembly entry/vectors and no external crates. Single-core EL1 only; physical memory discovery and allocation are bounded to one RAM region up to 512 MiB. MMU, SMP, interrupts and scheduler are still open. The new revision independently passed 5 Rust host tests, 7 language tests and both guest smoke runs; see the acceptance evidence ledger.

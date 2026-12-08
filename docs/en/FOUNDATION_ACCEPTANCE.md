@@ -26,6 +26,18 @@ Initial smoke implementation checks entry EL, DTB magic and serial completion on
 | Revision | Evidence | Scope |
 |---|---|---|
 | 973c103 | [Actions run 47990613591](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47990613591) | F01/F02 initial C/assembly smoke passed; DTB magic and EL1 only; 7 language tests passed |
-| 47f8253 | [Actions run 47991878032](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032) | New Rust cross-build, controlled BRK, DTB memory/reservation parsing and page accounting; result pending at documentation time |
+| 47f8253 | [Actions run 47991878032](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032) | New Rust cross-build, controlled BRK, DTB memory/reservation parsing and page accounting; PASS for scoped smoke at 256/512 MiB; 5 Rust and 7 language host tests passed |
 
 The new kernel is not presumed to pass based on the previous revision. Full F03–F05 acceptance still requires additional negative cases and limits review. QEMU configurations are not physical hardware benchmarks.
+
+| Gate | Current disposition |
+|---|---|
+| F01 | PASS — Rust freestanding AArch64 ELF |
+| F02 | PASS — 256/512 MiB QEMU smoke |
+| F03 | PARTIAL — EL1 vector alignment and controlled BRK recovery verified; additional fault and entry cases pending |
+| F04 | PARTIAL — DTB memory sizes and reservations on two QEMU configurations; wider DTB validation pending |
+| F05 | PARTIAL — real guest allocation/free/reuse, small-pool exhaustion and host unit tests; full-pool stress pending |
+| F06–F09 | NOT IMPLEMENTED |
+| F10 | PARTIAL — current CI green, full Foundation gate set not implemented |
+
+No production-ready kernel or physical device claim is made.

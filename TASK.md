@@ -42,7 +42,8 @@ P0–P4 do not depend on training. P5–P6 require real evidence. Personal AGI r
 - [ ] Pin Rust/QEMU toolchain and build a minimal freestanding ARM64 ELF with serial diagnostics.
 - [x] Run initial F01/F02 smoke on QEMU (C/assembly baseline, commit 973c103, Actions run 47990613591).
 - [x] Implement Rust migration, EL1 BRK recovery, bounded DTB memory parser and physical page bitmap (commit 47f8253).
-- [ ] Verify new Rust build and F03–F05 scope on QEMU (Actions run 47991878032); expand negative cases before full acceptance.
+- [x] Verify Rust F01/F02 and scoped F03–F05 smoke at 256/512 MiB on QEMU (Actions run 47991878032; 5 Rust and 7 language host tests passed).
+- [ ] Expand F03–F05 negative coverage, EL normalization, DTB constraints and full-pool exhaustion before complete acceptance.
 - [ ] Implement remaining F03–F10 gates incrementally.
 
 See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOOT.md), [porting matrix](docs/en/SOC_PORTING_MATRIX.md), [acceptance](docs/en/FOUNDATION_ACCEPTANCE.md).
@@ -55,4 +56,4 @@ See [F0 foundation](docs/en/F0_FOUNDATION.md), [boot contract](docs/en/ARM64_BOO
 - [ ] Implement local language detection, per-profile adaptive preferences and native language pack installation.
 - [ ] Evaluate real AI/ASR/TTS/translation per locale; expand reviewed coverage without a fixed language cap.
 
-First C/assembly boot smoke passed. New Rust revision has its own acceptance run; do not transfer the old result to new code.
+First C/assembly boot smoke passed. Rust revision independently passed its own scoped acceptance run. Next: MMU, timer/IRQ and task switching.

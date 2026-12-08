@@ -44,9 +44,9 @@ One shared ARM64 kernel, a portable hardware abstraction layer and board-specifi
 
 ## Project status
 
-**Pre-alpha: design and research.** The repository contains specifications and an initial freestanding boot prototype; the first C/assembly smoke boot passed on QEMU. The current Rust kernel revision is under validation. No production model, full kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
+**Pre-alpha: design and research.** The repository contains specifications and an initial freestanding boot prototype; the first C/assembly smoke boot passed on QEMU. The Rust kernel revision passed cross-build and QEMU smoke at 256 MiB and 512 MiB, including controlled exception recovery and physical page allocation. No production model, full kernel, driver, GUI or physical device has been validated. Development of the operating system does not depend on completion of model training.
 
-The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. Acceptance gates remain pending until evidence is recorded.
+The first milestone is Foundation 0.1: a freestanding ARM64 kernel booting on QEMU, with validated memory discovery, allocation, exceptions, interrupts, scheduling and resource accounting. F01/F02 pass on the Rust revision; F03–F05 have scoped positive smoke evidence, not full acceptance. [CI evidence](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47991878032).
 
 | Area | Documentation |
 | --- | --- |
