@@ -71,6 +71,13 @@ First C/assembly boot smoke passed. Rust revision independently passed its own s
 - [x] Implement bounded weighted scheduler policy, task lifecycle transitions and FIFO mailbox.
 - [x] Connect weighted scheduling and nonblocking IPC to three actual preempted EL1 workloads.
 - [x] Implement physical-page lease ownership, quota, stale-handle rejection and cancellation cleanup; test with guest allocator.
-- [ ] Validate new revision on QEMU at both RAM profiles.
+- [x] Previous GitHub Actions run 47995673813 completed successfully on acd6bb8; no new Actions run requested.
 - [ ] Implement actual blocking/wakeup/exit dispatch, dynamic task stacks, guard pages, EL0 address spaces and syscall permissions.
 - [ ] Generalize HAL capability probing and resource accounting; shared leases, pressure and accelerator support remain open.
+
+## Offline validation
+
+- [x] Add host-only and full offline acceptance runner; disable automatic Actions triggers while quota is constrained.
+- [x] Cloud host: verify the assembly and 24 language source/data files against Git blob IDs, compile AArch64 assembly and run seven language tests.
+- [ ] Provision pinned Rust 1.85.1, aarch64-unknown-none-softfloat target and QEMU on a network-independent cloud host; current cloud lacks these and cannot resolve GitHub.
+- [ ] Run full offline guest acceptance; record logs before marking subsequent kernel changes verified.

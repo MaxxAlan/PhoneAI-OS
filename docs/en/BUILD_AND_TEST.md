@@ -52,3 +52,7 @@ The current execution sprint adds EL1 MMU, alias mapping/protection faults and a
 ## Execution sprint evidence
 
 [Actions run 47993377008](https://github.com/MaxxAlan/PhoneAI-OS/actions/runs/47993377008) passed cross-build, five Rust host tests, seven language host tests and both guest runs. First attempt (e0f4e0b, run 47993258163) failed Rust compilation because a mutable static field projection required unsafe; fix 25a3b7c uses raw aligned stack addresses. The passing revision checks EL1 MMU activation, alias coherence, permission/translation fault recovery, timer monotonicity and 120 IRQ-driven switches per profile. Both tasks advanced independently and register sentinels survived. No general-purpose scheduler, SMP, userspace, or hardware performance claim.
+
+## Offline development (Actions quota constrained)
+
+Run `bash tools/offline-check.sh --host-only` for language tests and optional ARM64 assembly compilation. Run `bash tools/offline-check.sh --full` for locked offline Rust host tests, freestanding cross-build, ELF checks and both guest RAM profiles. Exit codes: 0 for requested scope passed, 1 for failure, 2 for blocked prerequisites. Host-only is never a full kernel pass. Logs are stored in `build/offline/`. Full mode requires preinstalled Rust 1.85.1, the aarch64-unknown-none-softfloat target, QEMU ARM64, binutils, Python and coreutils. The runner does not install or download packages. GitHub Actions is now manual-only; no automatic push/PR runs. See [offline evidence](OFFLINE_VALIDATION.md).

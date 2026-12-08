@@ -1,7 +1,6 @@
 name: Foundation
+# Manual only while Actions quota is constrained. Use tools/offline-check.sh locally.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
